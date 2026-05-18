@@ -93,6 +93,12 @@ If the "Enhancement Toolbox" userscript is installed:
 2. Auto-opens Pixiv page to read cookies
 3. Auto-sends back to server, no manual copy-paste needed
 
+> ⚠️ **This feature needs Tampermonkey to grant HttpOnly cookie access.** Pixiv's login token `PHPSESSID` is an HttpOnly cookie that userscripts cannot read by default, so "One-Click Import" will fail with a "PHPSESSID not detected" message.
+>
+> To enable it, go to **Tampermonkey → Settings → set Config mode to `Advanced` → Security → set "Allow scripts to access cookies" to `All`**.
+>
+> **Keeping this on permanently is NOT recommended**: once on, **any other userscript you have installed can also read your login credentials**, risking account theft. Unless you trust every userscript you have installed, **only set it to `All` temporarily while using "One-Click Import", then change it back to `All except HttpOnly` right after a successful fetch**. **Prefer the first method in the Steps above** (manual export/paste via Cookie-Editor) — it is safe and a one-time setup that lasts.
+
 ---
 
 ## Web Batch Download
