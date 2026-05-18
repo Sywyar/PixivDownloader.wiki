@@ -1,0 +1,268 @@
+# Frequently Asked Questions (FAQ)
+
+## Installation & Startup
+
+### Q: "Java is not recognized" error on startup
+
+**A**: You need to install Java 17+. Download from [Adoptium](https://adoptium.net/), then restart your terminal or manually configure `JAVA_HOME` and `PATH`.
+
+### Q: Garbled Chinese text after startup
+
+**A**: Always add `-Dfile.encoding=UTF-8` to the launch command:
+
+```bash
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar
+```
+
+### Q: Port 6999 is already in use
+
+**A**: Two solutions:
+1. Close the program occupying port 6999
+2. Change `server.port` in `config.yaml` to a different port (requires restart)
+
+### Q: Windows installer fails
+
+**A**:
+1. Ensure `PixivDownload.exe` is closed before installing
+2. Check for leftover MSI from previous versions (installer handles migration automatically)
+3. Run the installer as Administrator
+
+### Q: How to uninstall?
+
+**A**:
+- **Installer version**: Run the installer again and select "Uninstall"; or via Windows "Settings → Apps"
+- **JAR version**: Simply delete the program directory
+
+### Q: How to reset all settings?
+
+**A**: Delete `state/setup_config.json` and restart to redo initial setup. Note: this does not delete downloaded files or the database.
+
+---
+
+## Proxy & Network
+
+### Q: Downloads still fail after configuring proxy
+
+**A**:
+1. Confirm proxy settings have been saved
+2. **Restart the service** for proxy settings to take effect (proxy settings don't support hot reload)
+3. Verify the proxy works: visit `https://i.pximg.net/` through the proxy in your browser
+4. Check if the firewall allows the proxy port
+
+### Q: All users rate-limited when deployed behind reverse proxy
+
+**A**: Backend API and static resource rate limiting are based on TCP source IP (`request.getRemoteAddr()`). Behind a reverse proxy, all requests share the same source IP.
+
+**Solution**: Implement rate limiting at the reverse proxy layer using `X-Forwarded-For` / `X-Real-IP`, and disable backend limits:
+
+```yaml
+multi-mode.request-limit-minute: 0
+multi-mode.static-resource-request-limit-minute: 0
+```
+
+### Q: Cannot access from other devices on LAN
+
+**A**:
+1. Allow port 6999 through firewall
+2. Ensure `config.yaml` doesn't restrict binding address
+3. Visit `http://<server IP>:6999/` in browser
+
+---
+
+## Cookie Related
+
+### Q: Search mode returns no results
+
+**A**: Search mode requires Pixiv cookies. Please verify:
+1. Netscape-format cookies have been correctly pasted in `pixiv-batch.html`
+2. Cookies haven't expired (re-login to Pixiv and re-fetch)
+3. Proxy is correctly configured
+
+### Q: Cookie format error message
+
+**A**: Ensure:
+1. Export in **Netscape** format from Cookie-Editor extension
+2. Switch to the **Netscape** format tab on the page before pasting
+3. Do not manually modify cookie content
+
+### Q: How to clear saved cookies?
+
+**A**:
+- Solo mode: Click the clear cookie button on `pixiv-batch.html`, or log out
+- Logging out also clears server-side saved cookies
+
+---
+
+## Download Related
+
+### Q: Ugoira animations won't play after download
+
+**A**: Ugoira requires ffmpeg for WebP conversion. Install ffmpeg and ensure it's available in PATH:
+
+```bash
+ffmpeg -version
+```
+
+Windows installer users can click "Download FFmpeg" on the GUI "Status" page.
+
+### Q: EPUB covers for downloaded novels don't show
+
+**A**: Cover download may require proxy. Ensure:
+1. Proxy is correctly configured
+2. Cover URL host ends with `.pximg.net` (SSRF security restriction)
+3. Re-download the novel
+
+### Q: Some artworks fail during batch download
+
+**A**: Common causes:
+1. Cookies expired — re-fetch and save cookies
+2. Pixiv server rate limiting — reduce download concurrency and frequency
+3. Unstable proxy — check proxy service
+4. Artwork deleted or set to private — skip missed items
+
+### Q: Custom filename template not working
+
+**A**: Check template syntax:
+- Use curly braces for variables: `{artwork_id}`
+- Don't use unsupported variable names
+- Template results cannot contain illegal filename characters (auto-sanitized)
+- After template changes, only new downloads use the new template; existing file names won't change
+
+### Q: Ugoira downloads consume excessive quota
+
+**A**: In multi-mode, configure `multi-mode.quota.limit-image` in `config.yaml`. When an artwork's image count exceeds this value, it counts as multiple quota units:
+
+```yaml
+multi-mode.quota.limit-image: 10  # Artworks with >10 images consume proportional quota
+```
+
+---
+
+## GUI Related
+
+### Q: GUI shows "Starting..." indefinitely
+
+**A**: After 10+ seconds, the waited time is displayed; it may be updating the database. If unresponsive for long:
+1. Check `log/latest.log` log file
+2. Try deleting the database (backup first) and restart
+3. Verify Java version is 17+
+
+### Q: GUI online update fails
+
+**A**:
+1. Check network connection
+2. Check proxy configuration (updates reuse proxy settings)
+3. Manually download the installer from [Releases](https://github.com/Sywyar/PixivDownload/releases) and overwrite-install
+
+### Q: GUI error dialog shows garbled text
+
+**A**: GUI error dialogs now show a unified message; detailed error info is logged. Click "Open Log File" in the dialog to view details.
+
+---
+
+## Database Related
+
+### Q: Where is the database file?
+
+**A**: Default location: `{download.root-folder}/pixiv_download.db` (e.g., `pixiv-download/pixiv_download.db`). Uses SQLite WAL mode; can be opened with any SQLite tool.
+
+### Q: What if the database is corrupted?
+
+**A**:
+1. Stop the program
+2. Back up `pixiv_download.db`, `pixiv_download.db-wal`, `pixiv_download.db-shm`
+3. Try repair with SQLite: `sqlite3 pixiv_download.db "PRAGMA integrity_check;"`
+4. If irreparable, delete the database files and restart (downloaded files unaffected), but gallery data will be lost
+
+### Q: How to back up data?
+
+**A**: Back up the following:
+- `pixiv-download/` — downloaded files and database
+- `state/` — runtime state
+- `config.yaml` — configuration
+- `collection_icons/` — collection icons
+
+---
+
+## Userscripts
+
+### Q: Scripts don't work after installation
+
+**A**:
+1. Confirm Tampermonkey is enabled
+2. Check if the script is enabled for the target page (`@match` rules)
+3. Check Tampermonkey dashboard to see if the script shows "Enabled"
+4. Refresh the Pixiv page
+
+### Q: All-in-One and standalone scripts both enabled, showing duplicate panels
+
+**A**: This is inherent to Tampermonkey — All-in-One and standalone scripts are separate scripts with independent storage. Recommendations:
+- Enable only the **All-in-One bundle** (recommended)
+- Or enable only the standalone scripts you need, disable All-in-One
+
+### Q: Script shows "Backend Unavailable" or "Not Logged In"
+
+**A**:
+1. Confirm backend service is running
+2. In Solo mode, confirm you're logged in
+3. For non-localhost deployments, modify the `@connect` declaration in the script header
+
+---
+
+## Security
+
+### Q: Will using this tool get my Pixiv account banned?
+
+**A**: This project accesses Pixiv using user-provided cookies. Users bear their own account risks. Recommendations:
+- Set reasonable download frequency and concurrency
+- Avoid excessive requests in a short time
+- Comply with Pixiv terms of service
+
+### Q: Can guests see admin data in Multi mode?
+
+**A**: In Multi mode:
+- Guests can only see their own download status
+- Admin and Solo mode retain the global view
+- In guest invite mode, guests can only browse artwork within the allowlist
+- Collections, history, statistics, etc. are filtered by access permissions
+
+### Q: How to enable HTTPS?
+
+**A**: Configure SSL certificates in `config.yaml`:
+
+```yaml
+server.ssl.enabled: true
+server.ssl.certificate: /path/to/cert.pem
+server.ssl.certificate-private-key: /path/to/key.pem
+```
+
+PEM format is recommended. PEM takes priority when both PEM and JKS are configured.
+
+---
+
+## Other
+
+### Q: How to migrate to a new computer?
+
+**A**: Copy these to the new computer:
+1. `pixiv-download/` — downloaded files and database
+2. `state/` — runtime state
+3. `config.yaml` — configuration
+4. `collection_icons/` — collection icons (if any)
+
+### Q: How to upgrade?
+
+**A**:
+- **GUI mode**: Auto-check on startup, or manually check on "Status" page
+- **JAR version**: Download and overwrite the new JAR
+- **Windows installer**: Run new installer and select "Repair" or overwrite-install
+- Database auto-migrates, no manual action needed
+
+### Q: How to provide feedback or report issues?
+
+**A**: Submit an issue on [GitHub Issues](https://github.com/Sywyar/PixivDownload/issues). Please include:
+- OS and version
+- PixivDownload version (check GUI "About" page)
+- Issue description and reproduction steps
+- Relevant logs (`log/latest.log`)
+- Screenshots (if applicable)

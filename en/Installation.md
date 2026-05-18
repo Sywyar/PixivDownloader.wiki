@@ -1,0 +1,188 @@
+# Installation Guide
+
+## Requirements
+
+| Dependency | Minimum Version | Notes |
+|------------|----------------|-------|
+| **Java** | 17+ | Required for JAR; Windows installer bundles JRE |
+| **OS** | Windows / macOS / Linux | Cross-platform |
+| **Tampermonkey** | Latest | Required for userscripts |
+| **ffmpeg** | Any | Required for Ugoira-to-WebP conversion (optional) |
+
+---
+
+## Method 1: JAR (Cross-platform)
+
+### 1. Install Java 17+
+
+- **Windows**: Download from [Adoptium](https://adoptium.net/)
+- **macOS**: `brew install openjdk@17`
+- **Linux**: `sudo apt install openjdk-17-jdk` (Debian/Ubuntu) or `sudo dnf install java-17-openjdk` (Fedora)
+
+Verify installation:
+
+```bash
+java -version
+# Should output something like: openjdk version "17.0.x" ...
+```
+
+### 2. Download JAR
+
+Download `PixivDownload-vX.X.X.jar` from [Releases](https://github.com/Sywyar/PixivDownload/releases).
+
+### 3. Launch
+
+```bash
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar
+```
+
+> [!IMPORTANT]
+> Always add `-Dfile.encoding=UTF-8` to avoid garbled text on Chinese Windows.
+
+### 4. Background Running (Server/Docker)
+
+```bash
+# Headless mode (no GUI)
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui
+
+# Run in background with nohup
+nohup java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui > app.log 2>&1 &
+```
+
+---
+
+## Method 2: Windows Installer (Recommended for Windows)
+
+### 1. Download and Run Installer
+
+Download `PixivDownload-x.x.x-win-x64-setup.exe` from [Releases](https://github.com/Sywyar/PixivDownload/releases).
+
+### 2. Installation Process
+
+1. Select installation language (中文/English)
+2. Choose installation directory
+3. **Optional tasks**: Check "Download and install FFmpeg"
+   - FFmpeg is used for Ugoira-to-WebP conversion
+   - Not required for regular image downloads
+   - Can be downloaded later from the GUI status page
+
+### 3. Maintenance Mode
+
+Run the installer again after installation to enter maintenance mode:
+- **Repair** — Reinstall program files
+- **Modify** — Change installed components
+- **Uninstall** — Complete removal
+
+### 4. Launch
+
+Automatic launch after installation, or launch from Start Menu / desktop shortcut.
+
+> [!NOTE]
+> The installer supports language selection and will detect if `PixivDownload.exe` is still running, prompting you to close it before continuing.
+
+---
+
+## Installing Userscripts (Optional)
+
+> [!TIP]
+> We recommend using the web-based `pixiv-batch.html` first — no script installation needed for batch downloads.
+
+### Method 1: One-Click Install via Web UI (Recommended)
+
+1. Start the PixivDownload backend
+2. Visit `http://localhost:6999/pixiv-batch.html`
+3. Expand the "🧩 Userscripts" card at the top
+4. Click the "⬇ Install" button for the desired script
+
+> [!WARNING]
+> When installed via the web UI, the script's update check points to the current backend. If the backend address changes, you'll need to reinstall or manually edit the `@connect` declaration.
+
+### Method 2: Download from Release
+
+Download script files from [Releases](https://github.com/Sywyar/PixivDownload/releases) and drag them into Tampermonkey's dashboard.
+
+Scripts available in Release:
+
+| Script File | Description |
+|-------------|-------------|
+| `Pixiv All-in-One.user.js` | Bundle (recommended): Page Scrape, User Batch, URL Batch, Single Artwork (Java backend), Toolbox |
+| `Pixiv Single Artwork Downloader (Local Download).user.js` | Browser-side local download, no Java backend needed |
+
+### Complete Script List
+
+| Script Name | Function | Availability |
+|-------------|----------|--------------|
+| Page Scrape Downloader | Scrape artwork from Pixiv page DOM | Web UI / GitHub |
+| User Batch Downloader | Batch download from user profile | Web UI / GitHub |
+| URL Batch Importer | Batch import artwork URLs | Web UI / GitHub |
+| Single Artwork Downloader (Java Backend) | Single artwork via backend | Web UI / GitHub |
+| Single Artwork Downloader (Local Download) | Browser local download, no backend needed | Release / Web UI / GitHub |
+| Enhancement Toolbox | Downloaded artwork markers, cookie import, etc. | Web UI / GitHub |
+
+### Extra Configuration for non-localhost Deployments
+
+<details>
+<summary><strong>Click to expand</strong></summary>
+
+Tampermonkey's `@connect` allowlist only permits `localhost` by default. If the backend is deployed on another machine:
+
+1. Open Tampermonkey Dashboard → find the script → click Edit
+2. Replace `// @connect      YOUR_SERVER_HOST` in the script header with the actual address
+3. Save the script (Ctrl+S)
+
+When installed via the web UI (`pixiv-batch.html`), `@connect` will be automatically set to the current backend address.
+
+</details>
+
+---
+
+## Installing FFmpeg (Optional)
+
+FFmpeg is used for Ugoira-to-WebP conversion. Not needed for regular image downloads.
+
+### Automatic Installation (Recommended)
+
+- **Windows Installer**: Check "Download and install FFmpeg" during installation
+- **GUI Tool**: Click "Download FFmpeg" on the GUI "Status" tab after startup
+
+### Manual Installation
+
+1. Download from [FFmpeg website](https://ffmpeg.org/download.html)
+2. Add the directory containing `ffmpeg.exe` to system `PATH`
+3. Verify: `ffmpeg -version`
+
+---
+
+## Directory Structure
+
+After the first launch, the following files will be generated in the working directory:
+
+```
+Working Directory/
+├── config.yaml              # Runtime configuration
+├── config/                  # Configuration backup
+├── pixiv-download/          # Download storage directory (default)
+│   ├── pixiv_download.db    # SQLite database
+│   ├── artwork-{id}/        # Artwork directories
+│   ├── novel-{id}/          # Novel directories
+│   └── ...
+├── data/                    # Database files
+├── log/                     # Runtime logs
+├── state/                   # Runtime state (setup_config.json, etc.)
+├── build/                   # Build artifacts (dev mode only)
+├── collection_icons/        # Custom collection icons
+└── tools/ffmpeg/            # Bundled FFmpeg (installer version)
+```
+
+---
+
+## Verifying Installation
+
+After startup, visit in your browser:
+
+- `http://localhost:6999/` — Redirects to download page
+- `http://localhost:6999/setup.html` — First-time setup wizard (redirects if completed)
+- `http://localhost:6999/intro.html` — Product introduction page
+- `http://localhost:6999/pixiv-batch.html` — Batch download page
+- `http://localhost:6999/monitor.html` — Download monitor
+- `http://localhost:6999/pixiv-gallery.html` — Artwork gallery
