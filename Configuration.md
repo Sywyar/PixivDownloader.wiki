@@ -1,0 +1,314 @@
+# 配置参考
+
+`config.yaml` 是 PixivDownload 的主要运行时配置文件，位于工作目录根目录。首次启动时自动生成，后续版本新增配置项会自动追加。
+
+> [!NOTE]
+> 可通过 GUI 的「配置」标签页可视化编辑，或直接编辑 `config.yaml` 文件。大部分配置修改后需**重启服务**生效，具体见各配置项的说明。
+
+---
+
+## 完整配置项说明
+
+### 基础服务
+
+```yaml
+server.port: 6999
+```
+HTTP 服务端口号。修改后**需重启**。
+
+```yaml
+download.root-folder: pixiv-download
+```
+下载文件存储根目录。支持相对路径（相对于工作目录）或绝对路径。修改后**需重启**。
+
+```yaml
+download.user-flat-folder: false
+```
+是否使用扁平目录结构。`true` 时所有作品直接存放在根目录下，不创建子文件夹。`false` 时每个作品创建独立子目录。**支持热重载**。
+
+---
+
+### 代理配置
+
+```yaml
+proxy.enabled: true
+```
+是否启用 HTTP 代理。修改后**需重启**。
+
+```yaml
+proxy.host: 127.0.0.1
+```
+代理服务器地址。修改后**需重启**。
+
+```yaml
+proxy.port: 7890
+```
+代理服务器端口。修改后**需重启**。
+
+> [!TIP]
+> GUI 中的 FFmpeg 下载按钮会优先复用此代理配置，便于拉取 GitHub 上的 FFmpeg 发布包。
+
+---
+
+### 多人模式配置
+
+仅多人模式（Multi Mode）生效，自用模式不受影响。
+
+#### 配额
+
+```yaml
+multi-mode.quota.enabled: true
+```
+是否启用配额。`true` 时每位访客有下载配额限制。**支持热重载**。
+
+```yaml
+multi-mode.quota.max-artworks: 50
+```
+每位访客在一个重置周期内可下载的最大作品数。**支持热重载**。
+
+```yaml
+multi-mode.quota.reset-period-hours: 24
+```
+配额重置周期（小时）。**支持热重载**。
+
+```yaml
+multi-mode.quota.archive-expire-minutes: 60
+```
+配额超额后生成的下载归档链接有效期（分钟）。访客可保存存档链接，在有效期内恢复下载。**支持热重载**。
+
+```yaml
+multi-mode.quota.limit-image: 0
+```
+单作品图片数阈值。当一个作品的总图片数超过此值，按多个配额计算。`0` 表示不限制。**支持热重载**。
+
+```yaml
+multi-mode.quota.max-proxy-requests: 200
+```
+每位访客在一个重置周期内允许发起的 Pixiv 代理请求数上限。控制通过后端代理 API 对 Pixiv 的访问频次。**支持热重载**。
+
+#### 下载后处理
+
+```yaml
+multi-mode.post-download-mode: pack-and-delete
+```
+多人模式下作品下载完成后的处理方式：
+- `pack-and-delete`：打包后删除原始文件
+- `never-delete`：永不删除
+- `timed-delete`：定时删除（配合 `delete-after-hours`）**支持热重载**。
+
+```yaml
+multi-mode.delete-after-hours: 72
+```
+当 `post-download-mode` 为 `timed-delete` 时，多少小时后自动删除已下载作品。**支持热重载**。
+
+#### 限流
+
+```yaml
+multi-mode.request-limit-minute: 300
+```
+每位访客每分钟最大 API 请求数。**支持热重载**。
+
+```yaml
+multi-mode.static-resource-request-limit-minute: 1200
+```
+每位访客每分钟最大静态资源请求数。基于 TCP 源 IP 限流，上限为 50000 个独立 IP。**支持热重载**。
+
+```yaml
+multi-mode.limit-page: 3
+```
+搜索模式下每页返回结果数限制。**支持热重载**。
+
+> [!WARNING]
+> **多人模式部署在反向代理/CDN 后的限流注意事项**
+>
+> 以上限流基于 TCP 源 IP（`request.getRemoteAddr()`）。如果部署在 nginx、Caddy、Cloudflare 等反向代理之后：
+> - 所有用户共享同一限流计数
+> - 任一用户打满配额会导致全部访客被拒绝
+>
+> 建议在反代层根据 `X-Forwarded-For` / `X-Real-IP` 做限流，并将后端限流调高或设为 `0` 关闭，避免双重限流。
+
+---
+
+### 登录安全
+
+```yaml
+setup.login-rate-limit-minute: 10
+```
+登录端点每分钟每 IP 最大尝试次数。`0` 表示不限制。此配置在 solo 和 multi 模式下均生效。**支持热重载**。
+
+---
+
+### 维护
+
+```yaml
+maintenance.enabled: true
+```
+是否启用定期维护任务。维护任务每周一 10:00 运行，期间非本地管理员请求返回 503。设为 `false` 后同时禁用调度和手动触发端点。**支持热重载**。
+
+---
+
+### SSL/HTTPS
+
+```yaml
+ssl.domain: localhost
+```
+SSL 证书域名，用于构造外部 URL。**需重启**。
+
+```yaml
+ssl.type: pem
+```
+证书类型：`pem`（推荐）或 `jks`。同时配置时 PEM 优先。**需重启**。
+
+```yaml
+server.ssl.enabled: false
+```
+是否启用 SSL。设为 `true` 时需配置证书。**需重启**。
+
+#### PEM 证书（推荐）
+
+```yaml
+server.ssl.certificate:
+server.ssl.certificate-private-key:
+```
+PEM 格式证书和私钥文件的绝对路径。**需重启**。
+
+#### JKS 证书
+
+```yaml
+server.ssl.key-store-type: JKS
+server.ssl.key-store:
+server.ssl.key-store-password:
+```
+JKS 格式密钥库路径和密码。**需重启**。
+
+#### HTTP 重定向
+
+```yaml
+ssl.http-redirect: false
+```
+启用 SSL 后是否将 HTTP 流量重定向到 HTTPS。**需重启**。
+
+```yaml
+ssl.http-redirect-port: 80
+```
+HTTP 重定向监听端口。**需重启**。
+
+---
+
+### 语言
+
+```yaml
+app.language:
+```
+应用语言设置。留空时自动检测系统语言，可设为：
+- 空：自动检测
+- `zh-CN`：中文
+- `en-US`：英文
+
+**支持热重载**。
+
+---
+
+### 在线更新
+
+```yaml
+update.enabled: true
+```
+是否启用在线更新检查。**支持热重载**。
+
+```yaml
+update.manifest-url: https://raw.githubusercontent.com/Sywyar/PixivDownload/refs/heads/main/update.json
+```
+更新清单 URL，用于检查新版本。**支持热重载**。
+
+```yaml
+update.auto-check: true
+```
+启动后是否自动检查更新。**支持热重载**。
+
+---
+
+## 配置热重载说明
+
+以下配置项修改后可通过 GUI 保存**无需重启**：
+
+| 配置项 | 热重载 |
+|--------|:------:|
+| `proxy.*` | ❌ 需重启 |
+| `multi-mode.quota.*` | ✅ |
+| `multi-mode.request-limit-minute` | ✅ |
+| `multi-mode.static-resource-request-limit-minute` | ✅ |
+| `multi-mode.limit-page` | ✅ |
+| `multi-mode.post-download-mode` | ✅ |
+| `multi-mode.delete-after-hours` | ✅ |
+| `download.user-flat-folder` | ✅ |
+| `setup.login-rate-limit-minute` | ✅ |
+| `maintenance.enabled` | ✅ |
+| `server.ssl.*` | ❌ 需重启 |
+| `ssl.*` | ❌ 需重启 |
+| `app.language` | ✅ |
+| `update.*` | ✅ |
+| `server.port` | ❌ 需重启 |
+| `download.root-folder` | ❌ 需重启 |
+
+---
+
+## 配置示例
+
+```yaml
+# ========================================================
+# PixivDownload 运行时配置
+# 修改后需重启服务才能生效
+# ========================================================
+
+server.port: 6999                          # HTTP 服务端口
+
+download.root-folder: pixiv-download        # 下载文件存储目录
+download.user-flat-folder: false            # 是否使用扁平目录
+
+# --- 代理配置 ---
+proxy.enabled: true
+proxy.host: 127.0.0.1
+proxy.port: 7890
+
+# --- 多人模式配置 ---
+multi-mode.quota.enabled: true
+multi-mode.quota.max-artworks: 50
+multi-mode.quota.reset-period-hours: 24
+multi-mode.quota.archive-expire-minutes: 60
+multi-mode.quota.limit-image: 0
+multi-mode.quota.max-proxy-requests: 200
+
+multi-mode.post-download-mode: pack-and-delete
+multi-mode.delete-after-hours: 72
+
+multi-mode.request-limit-minute: 300
+multi-mode.static-resource-request-limit-minute: 1200
+multi-mode.limit-page: 3
+
+# --- 登录安全 ---
+setup.login-rate-limit-minute: 10
+
+# --- 维护 ---
+maintenance.enabled: true
+
+# --- SSL/HTTPS ---
+ssl.domain: localhost
+ssl.type: pem
+server.ssl.enabled: false
+server.ssl.certificate:
+server.ssl.certificate-private-key:
+server.ssl.key-store-type: JKS
+server.ssl.key-store:
+server.ssl.key-store-password:
+ssl.http-redirect: false
+ssl.http-redirect-port: 80
+
+# --- 语言 ---
+app.language:
+
+# --- 在线更新 ---
+update.enabled: true
+update.manifest-url: https://raw.githubusercontent.com/Sywyar/PixivDownload/refs/heads/main/update.json
+update.auto-check: true
+```
