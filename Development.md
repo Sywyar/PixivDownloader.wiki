@@ -78,7 +78,7 @@ PixivDownload/
    ```
 4. **创建功能分支**：
    ```bash
-   git checkout -b feat/your-change upstream/main
+   git checkout -b feat/your-change upstream/master
    ```
 
 ---
@@ -188,7 +188,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\package-local.ps1 -Version 0.
 1. **同步上游**：
    ```bash
    git fetch upstream
-   git rebase upstream/main
+   git rebase upstream/master
    ```
 
 2. **运行测试**：

@@ -217,7 +217,7 @@ update.enabled: true
 是否启用在线更新检查。**支持热重载**。
 
 ```yaml
-update.manifest-url: https://raw.githubusercontent.com/Sywyar/PixivDownload/refs/heads/main/update.json
+update.manifest-url: https://raw.githubusercontent.com/Sywyar/PixivDownload/refs/heads/master/update.json
 ```
 更新清单 URL，用于检查新版本。**支持热重载**。
 
@@ -309,6 +309,6 @@ app.language:
 
 # --- 在线更新 ---
 update.enabled: true
-update.manifest-url: https://raw.githubusercontent.com/Sywyar/PixivDownload/refs/heads/main/update.json
+update.manifest-url: https://raw.githubusercontent.com/Sywyar/PixivDownload/refs/heads/master/update.json
 update.auto-check: true
 ```

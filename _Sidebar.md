@@ -15,4 +15,4 @@
 - [GitHub 仓库](https://github.com/Sywyar/PixivDownload)
 - [Releases](https://github.com/Sywyar/PixivDownload/releases)
 - [Issues](https://github.com/Sywyar/PixivDownload/issues)
-- [Changelog](https://github.com/Sywyar/PixivDownload/blob/main/CHANGELOG.md)
+- [Changelog](https://github.com/Sywyar/PixivDownload/blob/master/CHANGELOG.md)

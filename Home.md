@@ -2,7 +2,7 @@
 
 PixivDownload 是一款**本地 Pixiv 作品批量下载工具**，基于 Spring Boot 3.5.7 / Java 17 构建，支持桌面 GUI（Swing + FlatLaf）、Web 界面和 Tampermonkey 油猴脚本三种交互方式。
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://github.com/Sywyar/PixivDownload/blob/main/LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://github.com/Sywyar/PixivDownload/blob/master/LICENSE)
 
 > [!NOTE]
 > 本文档中提及的「作品」范围包括插画、漫画、动图（Ugoira）和小说。
@@ -84,7 +84,7 @@ PixivDownload.exe
 | 项目 | 详情 |
 |------|------|
 | **作者** | [Sywyar](https://github.com/Sywyar) |
-| **许可证** | [GNU AGPL v3](https://github.com/Sywyar/PixivDownload/blob/main/LICENSE) |
+| **许可证** | [GNU AGPL v3](https://github.com/Sywyar/PixivDownload/blob/master/LICENSE) |
 | **语言** | 中文 / English |
 | **Java 版本** | 17 |
 | **框架** | Spring Boot 3.5.7 |
