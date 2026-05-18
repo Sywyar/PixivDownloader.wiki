@@ -71,11 +71,11 @@ PixivDownload.exe
 
 ## 目录
 
-- [安装指南](zh/Installation) — 详细安装步骤与环境要求
-- [使用指南](zh/Usage-Guide) — 全部功能的详细操作说明
-- [配置参考](zh/Configuration) — `config.yaml` 完整配置项说明
-- [开发指南](zh/Development) — 本地构建、打包、贡献流程
-- [常见问题](zh/FAQ) — 常见问题与解决方案
+- [安装指南](zh-Installation) — 详细安装步骤与环境要求
+- [使用指南](zh-Usage-Guide) — 全部功能的详细操作说明
+- [配置参考](zh-Configuration) — `config.yaml` 完整配置项说明
+- [开发指南](zh-Development) — 本地构建、打包、贡献流程
+- [常见问题](zh-FAQ) — 常见问题与解决方案
 
 ---
 

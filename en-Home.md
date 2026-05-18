@@ -71,11 +71,11 @@ Visit `http://localhost:6999/pixiv-batch.html` to begin batch downloading.
 
 ## Table of Contents
 
-- [Installation](en/Installation) — Detailed installation steps and system requirements
-- [Usage Guide](en/Usage-Guide) — Complete feature documentation
-- [Configuration](en/Configuration) — Full `config.yaml` reference
-- [Development Guide](en/Development) — Building, packaging, and contributing
-- [FAQ](en/FAQ) — Common issues and solutions
+- [Installation](en-Installation) — Detailed installation steps and system requirements
+- [Usage Guide](en-Usage-Guide) — Complete feature documentation
+- [Configuration](en-Configuration) — Full `config.yaml` reference
+- [Development Guide](en-Development) — Building, packaging, and contributing
+- [FAQ](en-FAQ) — Common issues and solutions
 
 ---
 

@@ -1,9 +1,20 @@
 # PixivDownload Wiki
 
-## Language / 语言
+## English
+- [🏠 Home](en-Home)
+- [📥 Installation](en-Installation)
+- [📖 Usage Guide](en-Usage-Guide)
+- [⚙️ Configuration](en-Configuration)
+- [❓ FAQ](en-FAQ)
+- [🛠️ Development](en-Development)
 
-- **[🌐 English](en/Home)**
-- **[🌐 中文](zh/Home)**
+## 中文
+- [🏠 首页](zh-Home)
+- [📥 安装指南](zh-Installation)
+- [📖 使用指南](zh-Usage-Guide)
+- [⚙️ 配置参考](zh-Configuration)
+- [❓ 常见问题](zh-FAQ)
+- [🛠️ 开发指南](zh-Development)
 
 ## Links
 - [GitHub Repository](https://github.com/Sywyar/PixivDownload)
