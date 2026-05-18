@@ -10,7 +10,7 @@ PixivDownload 是一款**本地 Pixiv 作品批量下载工具**，基于 Spring
 
 ## Choose your language / 选择语言
 
-- [🌐 **English Documentation**](en/Home)
-- [🌐 **中文文档**](zh/Home)
+- [🌐 **English Documentation**](https://github.com/Sywyar/PixivDownload/wiki/en/Home)
+- [🌐 **中文文档**](https://github.com/Sywyar/PixivDownload/wiki/zh/Home)
 
 ---
