@@ -49,6 +49,20 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui
 nohup java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui > app.log 2>&1 &
 ```
 
+> [!IMPORTANT]
+> **无头/`--no-gui` 模式下首次启动必须先完成 setup**：服务器上没有 GUI 引导、`setup.html` 又只允许本机访问，因此从 v1.10.0 起，未完成首次初始化时 `--no-gui` 启动会被中止并提示使用 CLI 命令。请先执行：
+>
+> ```bash
+> # 交互式：依次输入用户名、密码、运行模式 (solo|multi)
+> java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
+>
+> # 或一行非交互（密码会出现在 shell 历史/进程列表，仅用于自动化脚本）
+> java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup \
+>     --username=admin --password='YourPassword123' --mode=solo
+> ```
+>
+> 后续可用 `--change-password` 修改密码、`--reset-password` 在忘记密码时重置密码。详见 [使用指南 → 启动参数](zh-Usage-Guide)。
+
 ---
 
 ## 方式二：Windows 安装包（推荐 Windows 用户）

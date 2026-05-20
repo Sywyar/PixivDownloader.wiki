@@ -35,7 +35,36 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar
 
 ### Q: 如何重新初始化（重置所有设置）？
 
-**A**: 删除 `state/setup_config.json` 并重启，即可重新进行首次配置。注意：这不会删除已下载的文件和数据库。
+**A**: 停止服务后删除 `state/setup_config.json`，再以 `--setup` 重新初始化（或在 GUI 模式下走「首页」引导）。注意：这不会删除已下载的文件和数据库。
+
+### Q: 服务器 / Docker 上首次启动总是退出，提示要先 setup？
+
+**A**: 从 v1.10.0 起，无头 / `--no-gui` 模式下若未完成首次初始化会拒绝启动，避免起一个没有任何配置入口的服务。请先用 CLI 完成初始化再启动服务：
+
+```bash
+# 交互式：依次输入用户名、密码、运行模式
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
+
+# 自动化脚本：一次性传入（密码会出现在 shell 历史/进程列表）
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup \
+    --username=admin --password='YourPassword123' --mode=solo
+```
+
+完成后再正常 `--no-gui` 启动即可。详见 [使用指南 → CLI 管理命令](zh-Usage-Guide#cli-管理命令-v1100)。
+
+### Q: 管理员忘记密码了怎么办？
+
+**A**: 先停止正在运行的 PixivDownload，然后用 CLI 重置密码（不需要原密码）：
+
+```bash
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --reset-password
+```
+
+向导会要求确认新密码（至少 6 位）。重置成功后所有现存的登录会话都会被注销，需要使用新密码重新登录。如果还记得当前密码、只是想换一个新的，用 `--change-password`（会校验当前密码）。
+
+### Q: 启动时提示「无法识别的启动参数」？
+
+**A**: 从 v1.10.0 起启动参数会做严格校验，拼错的 flag（如 `--no-guii`）、漏写 `=` 的参数（如 `--username admin`）或纯位置参数都会被拒绝。运行 `--help` 查看完整选项；`--key=value` 形式的参数仍然会作为 Spring 属性覆盖原样转发。
 
 ---
 

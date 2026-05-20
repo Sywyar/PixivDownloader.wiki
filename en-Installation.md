@@ -49,6 +49,21 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui
 nohup java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui > app.log 2>&1 &
 ```
 
+> [!IMPORTANT]
+> **Headless / `--no-gui` mode requires setup to be completed first.** There is no GUI wizard on a server, and `setup.html` only accepts local connections. Starting with v1.10.0, attempting `--no-gui` before first-time setup aborts startup and prints a CLI hint. Run setup first:
+>
+> ```bash
+> # Interactive: prompts for username, password, and run mode (solo|multi)
+> java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
+>
+> # One-shot non-interactive (the password is visible in shell history / process list;
+> # use this only for automation scripts)
+> java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup \
+>     --username=admin --password='YourPassword123' --mode=solo
+> ```
+>
+> Use `--change-password` to change the password later, or `--reset-password` if it was forgotten. See [Usage Guide → Launch Parameters](en-Usage-Guide).
+
 ---
 
 ## Method 2: Windows Installer (Recommended for Windows)

@@ -35,7 +35,36 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar
 
 ### Q: How to reset all settings?
 
-**A**: Delete `state/setup_config.json` and restart to redo initial setup. Note: this does not delete downloaded files or the database.
+**A**: Stop the service, delete `state/setup_config.json`, then run `--setup` again (or use the GUI "Home" wizard). Note: this does not delete downloaded files or the database.
+
+### Q: My server / Docker container always exits at startup, asking me to run setup first?
+
+**A**: Starting with v1.10.0, headless / `--no-gui` startup is blocked when first-time setup is not complete — otherwise you would end up with a service that no remote client can configure. Initialize via CLI first:
+
+```bash
+# Interactive: prompts for username, password, run mode
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
+
+# Automation: one-shot (password is visible in shell history / process list)
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup \
+    --username=admin --password='YourPassword123' --mode=solo
+```
+
+Then start the service normally with `--no-gui`. See [Usage Guide → CLI Admin Commands](en-Usage-Guide#cli-admin-commands-v1100).
+
+### Q: The admin forgot the password. What now?
+
+**A**: Stop the running PixivDownload, then reset the password via CLI (the previous password is not required):
+
+```bash
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --reset-password
+```
+
+The wizard asks for the new password twice (≥ 6 characters). After a successful reset, all existing login sessions are invalidated; log in again with the new password. If you still know the current password and just want to rotate it, use `--change-password` (which verifies the current password).
+
+### Q: Startup says "unrecognized startup argument"?
+
+**A**: From v1.10.0 the launcher validates arguments strictly: typos (`--no-guii`), value flags missing the `=` (`--username admin`), and plain positional tokens are rejected. Run `--help` to see the full option list. Arguments shaped as `--key=value` are still forwarded to Spring Boot as property overrides.
 
 ---
 

@@ -9,13 +9,60 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar
 # Windows EXE 启动
 PixivDownload.exe
 
-# 可选参数
+# 通用参数
 --no-gui    # 禁用桌面 GUI，纯命令行运行（适合服务器/Docker/headless）
 --intro     # 启动时自动打开浏览器访问产品介绍页
+--help, -h  # 打印命令行帮助并退出
 ```
 
 > [!NOTE]
 > 默认会启动桌面 GUI（Swing + FlatLaf），包含「首页」「状态」「配置」「工具」「关于」标签页。服务器场景才建议使用 `--no-gui`。
+
+> [!IMPORTANT]
+> **从 v1.10.0 起启动参数会做严格校验。** 遇到无法识别的参数（如拼写错误的 `--foobar`、漏写 `=` 的 `--username`、纯位置参数）不会进入正常启动，而是把出错参数和帮助一并打印到 stderr 后以退出码 64 结束。形如 `--key=value` 的参数仍会作为 Spring 属性覆盖（如 `--server.port=7000`），不受影响。需要查看完整选项时随时可用 `--help`。
+
+### CLI 管理命令（v1.10.0+）
+
+在没有桌面环境、`setup.html` 又只允许本机访问的服务器/Docker 场景下，可通过启动参数完成原本只能在 GUI/网页里做的管理操作。命令执行完成后进程会**直接退出**，不会启动 HTTP 服务；交互式输入时密码默认不回显。
+
+| 命令 | 用途 |
+|------|------|
+| `--setup` | 首次初始化：管理员用户名 + 密码 + 运行模式（solo/multi） |
+| `--change-password` | 修改管理员密码（需要先输入当前密码） |
+| `--reset-password` | 忘记密码时强制重置（不校验当前密码） |
+
+可选 flag（用于自动化脚本，省略时进入交互式提示）：
+
+| flag | 适用命令 | 说明 |
+|------|---------|------|
+| `--username=<name>` | `--setup` | 管理员用户名 |
+| `--password=<pwd>` | `--setup` | 管理员密码（至少 6 位） |
+| `--mode=<solo\|multi>` | `--setup` | 运行模式 |
+| `--old-password=<pwd>` | `--change-password` | 当前密码 |
+| `--new-password=<pwd>` | `--change-password` / `--reset-password` | 新密码 |
+
+示例：
+
+```bash
+# 交互式首次初始化
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
+
+# 一键完成首次初始化（密码会出现在 shell 历史/进程列表）
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup \
+    --username=admin --password='YourPassword123' --mode=solo
+
+# 修改密码（交互式）
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --change-password
+
+# 忘记密码 → 强制重置
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --reset-password
+```
+
+> [!WARNING]
+> CLI 命令需要排他写入 `setup_config.json`，**必须先停止正在运行的 PixivDownload 实例**。检测到已有运行实例时命令会以退出码 75 终止并提示。
+
+> [!IMPORTANT]
+> 无头 / `--no-gui` 模式下，若尚未完成首次初始化，常规启动会被中止并提示用 `--setup`（避免起一个本机外无法访问、也没有任何配置入口的实例）。GUI 模式不受影响——可直接在 GUI「首页」引导内完成初始化。
 
 ---
 
@@ -35,17 +82,29 @@ GUI 启动后停留在「首页」引导向导，按步骤完成：
 
 ### Headless 模式（`--no-gui`）
 
-首次启动后浏览器自动打开 `http://localhost:6999/setup.html`。
+服务器/Docker 等没有桌面浏览器的环境下，请用 [CLI 管理命令](#cli-管理命令-v1100) 完成首次初始化：
 
-填写用户名、密码（至少 6 位），选择使用模式：
+```bash
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
+```
+
+交互式向导会依次询问用户名、密码（输入不回显，至少 6 位）和运行模式。两种模式的区别：
 
 | 模式 | 说明 |
 |------|------|
-| **自用模式 (Solo)** | 个人使用，需登录，服务端保存状态，多设备共享 |
-| **多人模式 (Multi)** | 多人共享服务器，访客无需登录，配置存浏览器端，受配额限流 |
+| **自用模式 (Solo)** | 个人使用，需登录，服务端保存状态（Cookie、设置、队列），多设备共享同一状态 |
+| **多人模式 (Multi)** | 多人共享服务器，访客无需登录，配置独立存浏览器端，可选启用每用户下载配额与限流 |
+
+完成后再正常启动服务：
+
+```bash
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui
+```
+
+如果本机有桌面环境，仍可保留旧用法：首次以 `--no-gui` 启动时浏览器会自动打开 `http://localhost:6999/setup.html` 完成初始化（仅限本地浏览器）。
 
 > [!TIP]
-> 配置保存在 `state/setup_config.json`。如需重新初始化，删除该文件并重启即可。
+> 配置保存在 `state/setup_config.json`。重新初始化只需停止服务、删除该文件后再次运行 `--setup` 即可（不影响已下载的作品和数据库）。
 
 ---
 

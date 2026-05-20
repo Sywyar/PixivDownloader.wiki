@@ -9,13 +9,60 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar
 # Windows EXE launch
 PixivDownload.exe
 
-# Optional parameters
+# General parameters
 --no-gui    # Disable desktop GUI, CLI-only mode (suitable for server/Docker/headless)
 --intro     # Auto-open browser to product intro page on startup
+--help, -h  # Print command-line help and exit
 ```
 
 > [!NOTE]
 > The desktop GUI (Swing + FlatLaf) launches by default, with tabs: Home, Status, Configuration, Tools, About. Use `--no-gui` only for server scenarios.
+
+> [!IMPORTANT]
+> **Starting with v1.10.0, startup arguments are validated strictly.** Unrecognized arguments (e.g. a misspelled `--foobar`, a bare `--username` missing the `=`, or a plain positional token) abort the normal startup; the offending argument is printed to stderr together with the help table and the process exits with code 64. Arguments shaped as `--key=value` are still forwarded to Spring Boot as property overrides (e.g. `--server.port=7000`) and remain unaffected. Use `--help` at any time to see the full option list.
+
+### CLI Admin Commands (v1.10.0+)
+
+For server / Docker setups without a desktop browser — where `setup.html` only accepts local connections — the launcher accepts CLI commands that perform admin actions previously only available in the GUI / web UI. The process **exits after the command** (no HTTP service is started). Interactive password input is hidden by default.
+
+| Command | Purpose |
+|---------|---------|
+| `--setup` | First-time setup: admin username + password + run mode (solo/multi) |
+| `--change-password` | Change admin password (current password is verified first) |
+| `--reset-password` | Reset admin password (skips current-password check; for forgotten passwords) |
+
+Optional flags (for automation; omit to enter the interactive prompt):
+
+| Flag | Used with | Description |
+|------|-----------|-------------|
+| `--username=<name>` | `--setup` | Admin username |
+| `--password=<pwd>` | `--setup` | Admin password (≥ 6 characters) |
+| `--mode=<solo\|multi>` | `--setup` | Run mode |
+| `--old-password=<pwd>` | `--change-password` | Current password |
+| `--new-password=<pwd>` | `--change-password` / `--reset-password` | New password |
+
+Examples:
+
+```bash
+# Interactive first-time setup
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
+
+# One-shot first-time setup (password appears in shell history / process list)
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup \
+    --username=admin --password='YourPassword123' --mode=solo
+
+# Change password (interactive)
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --change-password
+
+# Forgotten password -> force reset
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --reset-password
+```
+
+> [!WARNING]
+> CLI commands need exclusive write access to `setup_config.json`. **Stop the running PixivDownload instance first.** Detected concurrent instances cause the command to abort with exit code 75.
+
+> [!IMPORTANT]
+> In headless / `--no-gui` mode, normal startup is blocked when first-time setup is not complete; the launcher prints the `--setup` hint and exits (to avoid spinning up an instance no external client can configure). GUI mode is unaffected — finish initialization directly in the GUI "Home" wizard.
 
 ---
 
@@ -35,17 +82,29 @@ After GUI launch, stay on the "Home" tab and follow the wizard:
 
 ### Headless Mode (`--no-gui`)
 
-After first launch, browser auto-opens `http://localhost:6999/setup.html`.
+On a server / Docker host without a desktop browser, use the [CLI admin commands](#cli-admin-commands-v1100) for first-time setup:
 
-Enter username and password (minimum 6 characters), choose mode:
+```bash
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
+```
+
+The interactive wizard asks for username, password (hidden input, ≥ 6 characters) and run mode. The two modes:
 
 | Mode | Description |
 |------|-------------|
-| **Solo Mode** | Personal use, login required, server-side state, multi-device sharing |
-| **Multi Mode** | Shared server, no guest login required, browser-stored config, quota & rate limiting |
+| **Solo Mode** | Personal use, login required, server-side state (cookies, settings, queues) shared across devices |
+| **Multi Mode** | Shared server. Guests do not need to log in; per-user settings live in each browser's local storage. Per-user download quotas and rate limiting are optional |
+
+Then start the service normally:
+
+```bash
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui
+```
+
+If the host does have a desktop environment, the legacy flow still works: a first `--no-gui` start opens `http://localhost:6999/setup.html` in the local browser to complete initialization (local-only).
 
 > [!TIP]
-> Configuration is saved to `state/setup_config.json`. To re-initialize, delete this file and restart.
+> Configuration is saved to `state/setup_config.json`. To re-initialize, stop the service, delete this file, and rerun `--setup` (downloaded files and the database are not affected).
 
 ---
 
