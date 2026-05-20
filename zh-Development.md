@@ -28,6 +28,7 @@
 PixivDownload/
 ├── src/main/java/top/sywyar/pixivdownload/
 │   ├── author/          # 作者元数据持久化
+│   ├── cli/             # 启动参数校验与 CLI 管理命令（--setup / --change-password / --reset-password / --help）
 │   ├── collection/      # 收藏夹管理
 │   ├── common/          # 通用工具类
 │   ├── config/          # 应用配置生成与绑定

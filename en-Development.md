@@ -28,6 +28,7 @@
 PixivDownload/
 ├── src/main/java/top/sywyar/pixivdownload/
 │   ├── author/          # Author metadata persistence
+│   ├── cli/             # Startup argument validation and CLI admin commands (--setup / --change-password / --reset-password / --help)
 │   ├── collection/      # Collection management
 │   ├── common/          # Common utilities
 │   ├── config/          # App configuration generation & binding

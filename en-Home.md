@@ -52,11 +52,26 @@ PixivDownload.exe
 # Optional parameters
 --no-gui    # Disable GUI, CLI-only mode (suitable for server/Docker)
 --intro     # Open product intro page on startup
+--help, -h  # Print command-line help and exit
 ```
+
+> [!NOTE]
+> Starting with v1.10.0, startup arguments are validated strictly: unknown flags are rejected and the help table is printed before the process exits. Arguments shaped as `--key=value` are still forwarded to Spring Boot as property overrides.
 
 ### Step 3: First-time Setup
 
-On first launch, your browser will automatically open `setup.html` (headless mode) or the GUI home wizard (desktop mode). Fill in admin credentials and choose a usage mode:
+The setup entry point depends on how you launch the app:
+
+- **Desktop GUI**: complete admin credentials and run mode directly in the GUI "Home" wizard.
+- **Desktop host with `--no-gui`**: the local browser auto-opens `setup.html` (local-only).
+- **Headless server / Docker**: run the [CLI command](en-Usage-Guide#cli-admin-commands-v1100) `--setup` in the terminal; `--no-gui` start-up is blocked until setup is complete.
+
+```bash
+# Server / Docker: interactive first-time setup
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
+```
+
+Either way, fill in admin credentials and choose a usage mode:
 
 | Mode | Use Case |
 |------|----------|

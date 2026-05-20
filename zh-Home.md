@@ -52,11 +52,26 @@ PixivDownload.exe
 # 可选参数
 --no-gui    # 禁用 GUI，纯命令行运行（适合服务器/Docker）
 --intro     # 启动时打开产品介绍页
+--help, -h  # 打印命令行帮助并退出
 ```
+
+> [!NOTE]
+> 自 v1.10.0 起启动参数会做严格校验：拼写错误或未知 flag 会被拒绝并打印帮助表后退出，不会进入正常启动。`--key=value` 形式参数仍作为 Spring 属性覆盖透传。
 
 ### 第三步：首次配置
 
-首次启动后浏览器自动打开 `setup.html`（headless 模式）或 GUI 首页引导（桌面 GUI 模式），填写管理员账号并选择使用模式：
+根据运行方式不同，首次配置入口也不同：
+
+- **桌面 GUI 模式**：在 GUI「首页」引导内直接填写管理员账号与使用模式。
+- **桌面但用 `--no-gui` 启动**：浏览器会自动打开 `setup.html` 完成初始化（仅限本机访问）。
+- **无头服务器 / Docker**：用 [CLI 命令](zh-Usage-Guide#cli-管理命令-v1100) `--setup` 在终端中完成初始化；未完成时 `--no-gui` 启动会被拒绝。
+
+```bash
+# 服务器/Docker 场景：交互式首次初始化
+java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
+```
+
+无论哪种方式都要填写管理员账号并选择使用模式：
 
 | 模式 | 适用场景 |
 |------|----------|
