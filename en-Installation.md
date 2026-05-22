@@ -97,6 +97,76 @@ Automatic launch after installation, or launch from Start Menu / desktop shortcu
 
 ---
 
+## Method 3: Docker (Long-Running Server)
+
+The repository root ships a `Dockerfile` (multi-stage build; the runtime image bundles the ffmpeg required for Ugoira) and a `docker-compose.yml`.
+
+### 1. Requirements
+
+- Docker 20.10+ with Docker Compose (the `docker compose` command).
+
+### 2. First-Time Setup (do this first)
+
+There is no desktop GUI inside the container, and `setup.html` only accepts local connections, so first-time initialization must use the CLI `--setup`:
+
+```bash
+# Run from the repo root (which contains Dockerfile / docker-compose.yml)
+docker compose run --rm app --setup
+# Interactive prompts: username, password, run mode (solo|multi); writes state/setup_config.json
+```
+
+> [!WARNING]
+> **Do not skip this and run `up` directly.** Before setup is complete the container exits with code 78 and keeps restarting (the logs print the hint to run `--setup`).
+
+### 3. Run
+
+```bash
+docker compose up -d         # detached
+docker compose logs -f app   # view logs
+docker compose down          # stop
+```
+
+Then open `http://<host-ip>:6999/` in a browser. Login, monitor, and gallery pages are all reachable remotely via session auth; the setup wizard and desktop GUI are not available inside the container (see below for editing config).
+
+### 4. Proxy Configuration (important)
+
+This app reaches Pixiv through a proxy. `config.yaml` defaults to `proxy.host: 127.0.0.1`, which inside the container points at the container itself and is unreachable. `docker-compose.yml` already declares `host.docker.internal -> host gateway`; after setup, edit the mounted `config/config.yaml`:
+
+```yaml
+proxy.host: host.docker.internal   # reuse the proxy running on the host (keep the port, e.g. 7890)
+# Or, if no proxy is needed (you have another route out):
+# proxy.enabled: false
+```
+
+Run `docker compose restart app` to apply.
+
+### 5. Data Persistence
+
+`docker-compose.yml` bind-mounts the following directories to the host so data survives restarts/rebuilds:
+
+| Host path | Purpose |
+|-----------|---------|
+| `./config/` | Runtime config `config.yaml` |
+| `./state/` | Session state, `setup_config.json`, batch download state |
+| `./data/` | SQLite database `pixiv_download.db` |
+| `./pixiv-download/` | Downloaded artwork/novel/series files (incl. `_archives` packaging) |
+| `./collection_icons/` | User-defined collection icons |
+| `./_gui/`, `./_tts/`, `./log/` | Onboarding flag, TTS cache, runtime logs (optional) |
+
+### 6. Health Check
+
+Both the image and compose configure a health probe against the public actuator endpoints:
+
+- `GET /actuator/health` — returns `{"status":"UP"}` (no login required, no internal details leaked).
+- `GET /actuator/info` — returns the app name and version.
+
+The `STATUS` column of `docker compose ps` shows `healthy`/`unhealthy`.
+
+> [!NOTE]
+> Changing the port, proxy, SSL, etc. means editing `config/config.yaml` then `docker compose restart app`. If you change `server.port`, also update the compose port mapping and the health-check address.
+
+---
+
 ## Installing Userscripts (Optional)
 
 > [!TIP]

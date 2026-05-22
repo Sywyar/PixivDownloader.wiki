@@ -96,6 +96,76 @@ nohup java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui > app.lo
 
 ---
 
+## 方式三：Docker（服务器常驻）
+
+仓库根目录已提供 `Dockerfile`（multi-stage 构建，运行镜像内置动图所需的 ffmpeg）与 `docker-compose.yml`。
+
+### 1. 环境要求
+
+- Docker 20.10+ 与 Docker Compose（`docker compose` 命令）。
+
+### 2. 首次初始化（务必先做）
+
+容器内没有桌面 GUI、`setup.html` 又只允许本机访问，因此首次初始化只能用 CLI `--setup`：
+
+```bash
+# 在仓库根目录（含 Dockerfile / docker-compose.yml）执行
+docker compose run --rm app --setup
+# 交互式依次输入：用户名、密码、运行模式 (solo|multi)，写入 state/setup_config.json
+```
+
+> [!WARNING]
+> **请勿跳过这一步直接 `up`。** 未完成初始化时容器会以退出码 78 反复重启（日志会打印需运行 `--setup` 的提示）。
+
+### 3. 常驻运行
+
+```bash
+docker compose up -d         # 后台常驻
+docker compose logs -f app   # 查看日志
+docker compose down          # 停止
+```
+
+启动后浏览器访问 `http://<宿主IP>:6999/`。登录、监控、画廊等页面均通过会话鉴权远程可用；setup 向导与桌面 GUI 在容器内不可用（如需改配置见下）。
+
+### 4. 代理配置（关键）
+
+本应用需经代理访问 Pixiv。`config.yaml` 默认 `proxy.host: 127.0.0.1`，在容器内指向容器自身、不可达。`docker-compose.yml` 已声明 `host.docker.internal -> 宿主网关`，初始化后请编辑挂载出的 `config/config.yaml`：
+
+```yaml
+proxy.host: host.docker.internal   # 复用宿主机上运行的代理（端口沿用，如 7890）
+# 若无需代理（已有其它出网路径）：
+# proxy.enabled: false
+```
+
+改完执行 `docker compose restart app` 生效。
+
+### 5. 数据持久化
+
+`docker-compose.yml` 已将下列目录挂载到宿主，重启/重建容器数据不丢：
+
+| 宿主路径 | 用途 |
+|----------|------|
+| `./config/` | 运行时配置 `config.yaml` |
+| `./state/` | 登录态、`setup_config.json`、批量下载状态 |
+| `./data/` | SQLite 数据库 `pixiv_download.db` |
+| `./pixiv-download/` | 下载的作品/小说/系列文件（含临时打包 `_archives`） |
+| `./collection_icons/` | 用户自定义收藏夹图标 |
+| `./_gui/`、`./_tts/`、`./log/` | 引导标记、TTS 缓存、运行日志（可选） |
+
+### 6. 健康检查
+
+镜像与 compose 均配置了健康探针，指向公开的 actuator 端点：
+
+- `GET /actuator/health` — 返回 `{"status":"UP"}`（无需登录，不泄露内部明细）。
+- `GET /actuator/info` — 返回应用名称与版本。
+
+`docker compose ps` 的 `STATUS` 列会显示 `healthy`/`unhealthy`。
+
+> [!NOTE]
+> 修改端口、代理、SSL 等需编辑 `config/config.yaml` 后 `docker compose restart app`；若改了 `server.port`，需同步调整 compose 的端口映射与健康检查地址。
+
+---
+
 ## 安装油猴脚本（可选）
 
 > [!TIP]
