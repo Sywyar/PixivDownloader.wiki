@@ -141,6 +141,14 @@ Windows installer users can click "Download FFmpeg" on the GUI "Status" page.
 2. Cover URL host ends with `.pximg.net` (SSRF security restriction)
 3. Re-download the novel
 
+### Q: The "Online engine" for Listen has no sound / synthesis fails
+
+**A**: The online engine (Edge neural voices) requires network. Check in order:
+1. **Network/proxy**: online synthesis reaches Microsoft via the backend proxy — make sure the proxy works (same `proxy.*` config as downloads)
+2. **Handshake 403**: when the version string is stale, the backend automatically fetches the latest Edge version, corrects clock skew, and retries — this usually self-heals; if it persists, check your machine's system clock
+3. **Switch to the browser engine**: in the playback bar's "Settings", switch to the browser engine — fully offline, no network (provided your OS has voices for that language installed)
+4. **Invited guests rate-limited**: visitors using an invite link are bound by `multi-mode.tts-request-limit-minute` (guest invites work in both solo and multi modes); too-frequent requests return 429 — wait and retry, or have the admin raise the value. Admins themselves are not limited
+
 ### Q: Some artworks fail during batch download
 
 **A**: Common causes:

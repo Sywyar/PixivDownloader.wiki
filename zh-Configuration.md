@@ -114,6 +114,14 @@ multi-mode.static-resource-request-limit-minute: 1200
 每位访客每分钟最大静态资源请求数。基于 TCP 源 IP 限流，上限为 50000 个独立 IP。**支持热重载**。
 
 ```yaml
+multi-mode.tts-request-limit-minute: 30
+```
+邀请访客每个邀请会话每分钟最大在线 TTS（语音合成）请求数。`0` 表示不限制；管理员与浏览器内置语音引擎不受限。**支持热重载**。
+
+> [!NOTE]
+> 此项作用于**持有邀请会话的访客**。访客邀请独立于 solo/multi 运行模式（两种模式下都可用），因此该限流在两种模式下都生效——配置键只是沿用了 `multi-mode.*` 前缀，并非仅多人模式有效。
+
+```yaml
 multi-mode.limit-page: 3
 ```
 搜索模式下每页返回结果数限制。**支持热重载**。
@@ -238,6 +246,7 @@ update.auto-check: true
 | `multi-mode.quota.*` | ✅ |
 | `multi-mode.request-limit-minute` | ✅ |
 | `multi-mode.static-resource-request-limit-minute` | ✅ |
+| `multi-mode.tts-request-limit-minute` | ✅ |
 | `multi-mode.limit-page` | ✅ |
 | `multi-mode.post-download-mode` | ✅ |
 | `multi-mode.delete-after-hours` | ✅ |
@@ -284,6 +293,7 @@ multi-mode.delete-after-hours: 72
 
 multi-mode.request-limit-minute: 300
 multi-mode.static-resource-request-limit-minute: 1200
+multi-mode.tts-request-limit-minute: 30
 multi-mode.limit-page: 3
 
 # --- 登录安全 ---

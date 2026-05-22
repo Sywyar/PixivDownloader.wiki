@@ -281,6 +281,22 @@ Supports search, filter, and sort with a similar interaction pattern to the artw
 - Previous/Next chapter navigation
 - Series navigation
 
+### Listen (Text-to-Speech)
+
+Click the **🎧 Listen** button at the top of the novel page to read the text aloud paragraph by paragraph. A playback bar appears at the bottom:
+
+- **Play/Pause, Previous/Next paragraph, Stop**; the current paragraph is highlighted and auto-scrolled into view
+- **Progress bar**: shows overall reading progress (the online engine also shows in-paragraph playback progress); click the bar to jump to a paragraph
+- **Two switchable voice engines** (the settings panel explains the difference):
+  - **Browser engine (default)**: the browser's built-in voices — fully offline, instant, free; quality and available languages depend on the voices installed on your OS
+  - **Online engine (Edge neural)**: Microsoft Edge online voices — natural quality, many languages, free; requires network (via the backend-configured proxy)
+- **Voice auto-selected by the novel's language**; you can also pick a specific voice and adjust speed. Engine/voice/speed choices are remembered
+- **Progress is remembered locally**: reading position is stored per novel in the browser; reopening the same novel restores your last position (press play to continue from there), and it is cleared once you reach the end. Up to 100 novels are remembered
+- **Audio cached locally**: audio synthesized by the online engine is persisted in the browser (IndexedDB) and reused across reloads/restarts — pausing/resuming, stopping/replaying, and seeking between paragraphs never re-synthesize. Up to 100 novels are cached
+
+> [!NOTE]
+> Visitors using an invite link can also use the online engine, but are rate-limited by `multi-mode.tts-request-limit-minute` (admins and the browser engine are not limited). Guest invites are independent of the solo/multi run mode — they work in both. The browser engine runs entirely in the frontend — no server resources, no network.
+
 ### Series Compilation
 
 Generate EPUB compilations from novel series pages or during download:
@@ -356,7 +372,10 @@ Toggleable feature modules:
 
 ---
 
-## Guest Invite System (Multi Mode)
+## Guest Invite System
+
+> [!NOTE]
+> Guest invites are independent of the solo/multi run mode — they **work in both**.
 
 Admins can create invite codes to share galleries with guests.
 
