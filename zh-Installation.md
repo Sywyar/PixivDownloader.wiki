@@ -243,19 +243,23 @@ FFmpeg 用于 Ugoira 动图转换为 WebP，普通图片下载不需要。
 
 ```
 工作目录/
-├── config.yaml              # 运行时配置文件
-├── config/                  # 备用配置目录
-├── pixiv-download/          # 下载文件存储目录（默认）
-│   ├── pixiv_download.db    # SQLite 数据库
-│   ├── artwork-{id}/        # 作品目录
-│   ├── novel-{id}/          # 小说目录
+├── config/                      # 运行时配置目录
+│   ├── config.yaml              # 主配置文件
+│   └── image_classifier.properties  # 图片分类器配置
+├── state/                       # 运行状态目录
+│   ├── setup_config.json        # 账号/初始化配置
+│   └── batch_state.json         # 批量下载状态
+├── data/                        # 数据库目录
+│   └── pixiv_download.db        # SQLite 数据库
+├── pixiv-download/              # 下载文件存储（默认根目录）
+│   ├── artwork-{id}/            # 作品目录
+│   ├── novel-{id}/              # 小说目录
+│   ├── novel-series-{id}/       # 小说系列
 │   └── ...
-├── data/                    # 数据库文件
-├── log/                     # 运行日志
-├── state/                   # 运行状态（setup_config.json 等）
-├── build/                   # 构建产物（仅开发模式）
-├── collection_icons/        # 用户自定义收藏夹图标
-└── tools/ffmpeg/            # 内置 FFmpeg（安装包版本）
+├── log/                         # 运行日志
+├── collection_icons/            # 用户自定义收藏夹图标
+├── _gui/                        # GUI 引导状态（onboarding 标记）
+└── _tts/                        # TTS 缓存（可选）
 ```
 
 ---

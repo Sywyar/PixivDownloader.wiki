@@ -1,6 +1,6 @@
 # 配置参考
 
-`config.yaml` 是 PixivDownload 的主要运行时配置文件，位于工作目录根目录。首次启动时自动生成，后续版本新增配置项会自动追加。
+`config.yaml` 是 PixivDownload 的主要运行时配置文件，位于 `config/` 目录下。首次启动时自动生成，后续版本新增配置项会自动追加。
 
 > [!NOTE]
 > 可通过 GUI 的「配置」标签页可视化编辑，或直接编辑 `config.yaml` 文件。大部分配置修改后需**重启服务**生效，具体见各配置项的说明。
@@ -25,6 +25,16 @@ download.root-folder: pixiv-download
 download.user-flat-folder: false
 ```
 是否使用扁平目录结构。`true` 时所有作品直接存放在根目录下，不创建子文件夹。`false` 时每个作品创建独立子目录。**支持热重载**。
+
+```yaml
+download.max-concurrent: 10
+```
+作品下载最大并发数。**支持热重载**。
+
+```yaml
+download.novel-max-concurrent: 10
+```
+小说下载最大并发数。**支持热重载**。
 
 ---
 
@@ -85,6 +95,11 @@ multi-mode.quota.limit-image: 0
 multi-mode.quota.max-proxy-requests: 200
 ```
 每位访客在一个重置周期内允许发起的 Pixiv 代理请求数上限。控制通过后端代理 API 对 Pixiv 的访问频次。**支持热重载**。
+
+```yaml
+multi-mode.quota.archive-max-concurrent: 10
+```
+打包归档任务的最大并发数。**支持热重载**。
 
 #### 下载后处理
 
@@ -225,7 +240,7 @@ update.enabled: true
 是否启用在线更新检查。**支持热重载**。
 
 ```yaml
-update.manifest-url: https://raw.githubusercontent.com/Sywyar/PixivDownload/refs/heads/master/update.json
+update.manifest-url: https://github.com/Sywyar/PixivDownload/releases/latest/download/update.json
 ```
 更新清单 URL，用于检查新版本。**支持热重载**。
 
@@ -233,6 +248,16 @@ update.manifest-url: https://raw.githubusercontent.com/Sywyar/PixivDownload/refs
 update.auto-check: true
 ```
 启动后是否自动检查更新。**支持热重载**。
+
+```yaml
+update.nightly-manifest-url: https://github.com/Sywyar/PixivDownload/releases/download/nightly/update.json
+```
+每日构建版（nightly）更新清单 URL。**支持热重载**。
+
+```yaml
+update.check-nightly: false
+```
+是否检查每日构建版更新。正式版默认 `false`，每日构建版默认 `true`；未配置时按当前运行版本自动决定。**支持热重载**。
 
 ---
 
@@ -251,6 +276,8 @@ update.auto-check: true
 | `multi-mode.post-download-mode` | ✅ |
 | `multi-mode.delete-after-hours` | ✅ |
 | `download.user-flat-folder` | ✅ |
+| `download.max-concurrent` | ✅ |
+| `download.novel-max-concurrent` | ✅ |
 | `setup.login-rate-limit-minute` | ✅ |
 | `maintenance.enabled` | ✅ |
 | `server.ssl.*` | ❌ 需重启 |
@@ -274,6 +301,8 @@ server.port: 6999                          # HTTP 服务端口
 
 download.root-folder: pixiv-download        # 下载文件存储目录
 download.user-flat-folder: false            # 是否使用扁平目录
+download.max-concurrent: 10                 # 作品下载最大并发数
+download.novel-max-concurrent: 10           # 小说下载最大并发数
 
 # --- 代理配置 ---
 proxy.enabled: true
@@ -287,6 +316,7 @@ multi-mode.quota.reset-period-hours: 24
 multi-mode.quota.archive-expire-minutes: 60
 multi-mode.quota.limit-image: 0
 multi-mode.quota.max-proxy-requests: 200
+multi-mode.quota.archive-max-concurrent: 10
 
 multi-mode.post-download-mode: pack-and-delete
 multi-mode.delete-after-hours: 72
@@ -319,6 +349,8 @@ app.language:
 
 # --- 在线更新 ---
 update.enabled: true
-update.manifest-url: https://raw.githubusercontent.com/Sywyar/PixivDownload/refs/heads/master/update.json
+update.manifest-url: https://github.com/Sywyar/PixivDownload/releases/latest/download/update.json
 update.auto-check: true
+update.nightly-manifest-url: https://github.com/Sywyar/PixivDownload/releases/download/nightly/update.json
+update.check-nightly: false
 ```

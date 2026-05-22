@@ -201,7 +201,7 @@ multi-mode.quota.limit-image: 10  # 超过10张图片的作品按比例消耗配
 
 ### Q: 数据库文件在哪里？
 
-**A**: 默认位于 `{download.root-folder}/pixiv_download.db`（如 `pixiv-download/pixiv_download.db`）。使用 SQLite WAL 模式，可用任意 SQLite 工具打开。
+**A**: 默认位于 `data/pixiv_download.db`。使用 SQLite WAL 模式，可用任意 SQLite 工具打开。
 
 ### Q: 数据库损坏怎么办？
 
@@ -213,10 +213,11 @@ multi-mode.quota.limit-image: 10  # 超过10张图片的作品按比例消耗配
 
 ### Q: 如何备份数据？
 
-**A**: 备份以下目录和文件：
-- `pixiv-download/` — 下载的文件和数据库
+**A**: 备份以下目录：
+- `data/` — 数据库文件
+- `pixiv-download/` — 下载的文件
 - `state/` — 运行状态
-- `config.yaml` — 配置
+- `config/` — 配置文件
 - `collection_icons/` — 收藏夹图标
 
 ---
@@ -282,10 +283,11 @@ server.ssl.certificate-private-key: /path/to/key.pem
 ### Q: 如何迁移到新电脑？
 
 **A**: 复制以下目录到新电脑：
-1. `pixiv-download/` — 下载的文件和数据库
-2. `state/` — 运行状态
-3. `config.yaml` — 配置
-4. `collection_icons/` — 收藏夹图标（如有）
+1. `data/` — 数据库文件
+2. `pixiv-download/` — 下载的文件
+3. `state/` — 运行状态
+4. `config/` — 配置文件
+5. `collection_icons/` — 收藏夹图标（如有）
 
 ### Q: 如何升级版本？
 

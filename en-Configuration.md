@@ -1,6 +1,6 @@
 # Configuration Reference
 
-`config.yaml` is the main runtime configuration file for PixivDownload, located in the working directory root. Generated automatically on first launch; new options from later versions are automatically appended.
+`config.yaml` is the main runtime configuration file for PixivDownload, located in the `config/` directory. Generated automatically on first launch; new options from later versions are automatically appended.
 
 > [!NOTE]
 > You can edit visually via the GUI "Configuration" tab, or edit `config.yaml` directly. Most changes require a **service restart** to take effect — see individual option descriptions.
@@ -25,6 +25,16 @@ Download file storage root directory. Supports relative paths (relative to worki
 download.user-flat-folder: false
 ```
 Use flat directory structure. When `true`, all artwork is stored directly under the root without subdirectories. `false` creates a separate subdirectory per artwork. **Hot-reload supported**.
+
+```yaml
+download.max-concurrent: 10
+```
+Maximum concurrent artwork downloads. **Hot-reload supported**.
+
+```yaml
+download.novel-max-concurrent: 10
+```
+Maximum concurrent novel downloads. **Hot-reload supported**.
 
 ---
 
@@ -85,6 +95,11 @@ Image count threshold per artwork. When an artwork's total image count exceeds t
 multi-mode.quota.max-proxy-requests: 200
 ```
 Maximum Pixiv proxy requests a guest can make within one reset cycle. Controls the frequency of Pixiv access via the backend proxy API. **Hot-reload supported**.
+
+```yaml
+multi-mode.quota.archive-max-concurrent: 10
+```
+Maximum concurrent archive packaging tasks. **Hot-reload supported**.
 
 #### Post-Download Processing
 
@@ -225,7 +240,7 @@ update.enabled: true
 Enable online update check. **Hot-reload supported**.
 
 ```yaml
-update.manifest-url: https://raw.githubusercontent.com/Sywyar/PixivDownload/refs/heads/master/update.json
+update.manifest-url: https://github.com/Sywyar/PixivDownload/releases/latest/download/update.json
 ```
 Update manifest URL for checking new versions. **Hot-reload supported**.
 
@@ -233,6 +248,16 @@ Update manifest URL for checking new versions. **Hot-reload supported**.
 update.auto-check: true
 ```
 Auto-check for updates after startup. **Hot-reload supported**.
+
+```yaml
+update.nightly-manifest-url: https://github.com/Sywyar/PixivDownload/releases/download/nightly/update.json
+```
+Nightly build update manifest URL. **Hot-reload supported**.
+
+```yaml
+update.check-nightly: false
+```
+Check for nightly build updates. Default `false` for stable releases, `true` for nightly builds; auto-detected from the current version if left unset. **Hot-reload supported**.
 
 ---
 
@@ -251,6 +276,8 @@ The following settings can be changed via GUI and take effect **without restart*
 | `multi-mode.post-download-mode` | ✅ |
 | `multi-mode.delete-after-hours` | ✅ |
 | `download.user-flat-folder` | ✅ |
+| `download.max-concurrent` | ✅ |
+| `download.novel-max-concurrent` | ✅ |
 | `setup.login-rate-limit-minute` | ✅ |
 | `maintenance.enabled` | ✅ |
 | `server.ssl.*` | ❌ Requires restart |
@@ -274,6 +301,8 @@ server.port: 6999                          # HTTP service port
 
 download.root-folder: pixiv-download        # Download storage directory
 download.user-flat-folder: false            # Flat directory structure
+download.max-concurrent: 10                 # Max concurrent artwork downloads
+download.novel-max-concurrent: 10           # Max concurrent novel downloads
 
 # --- Proxy Configuration ---
 proxy.enabled: true
@@ -287,6 +316,7 @@ multi-mode.quota.reset-period-hours: 24
 multi-mode.quota.archive-expire-minutes: 60
 multi-mode.quota.limit-image: 0
 multi-mode.quota.max-proxy-requests: 200
+multi-mode.quota.archive-max-concurrent: 10
 
 multi-mode.post-download-mode: pack-and-delete
 multi-mode.delete-after-hours: 72
@@ -319,6 +349,8 @@ app.language:
 
 # --- Online Updates ---
 update.enabled: true
-update.manifest-url: https://raw.githubusercontent.com/Sywyar/PixivDownload/refs/heads/master/update.json
+update.manifest-url: https://github.com/Sywyar/PixivDownload/releases/latest/download/update.json
 update.auto-check: true
+update.nightly-manifest-url: https://github.com/Sywyar/PixivDownload/releases/download/nightly/update.json
+update.check-nightly: false
 ```

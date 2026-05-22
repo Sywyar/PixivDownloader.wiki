@@ -201,7 +201,7 @@ multi-mode.quota.limit-image: 10  # Artworks with >10 images consume proportiona
 
 ### Q: Where is the database file?
 
-**A**: Default location: `{download.root-folder}/pixiv_download.db` (e.g., `pixiv-download/pixiv_download.db`). Uses SQLite WAL mode; can be opened with any SQLite tool.
+**A**: Default location: `data/pixiv_download.db`. Uses SQLite WAL mode; can be opened with any SQLite tool.
 
 ### Q: What if the database is corrupted?
 
@@ -214,9 +214,10 @@ multi-mode.quota.limit-image: 10  # Artworks with >10 images consume proportiona
 ### Q: How to back up data?
 
 **A**: Back up the following:
-- `pixiv-download/` — downloaded files and database
+- `data/` — database files
+- `pixiv-download/` — downloaded files
 - `state/` — runtime state
-- `config.yaml` — configuration
+- `config/` — configuration files
 - `collection_icons/` — collection icons
 
 ---
@@ -282,10 +283,11 @@ PEM format is recommended. PEM takes priority when both PEM and JKS are configur
 ### Q: How to migrate to a new computer?
 
 **A**: Copy these to the new computer:
-1. `pixiv-download/` — downloaded files and database
-2. `state/` — runtime state
-3. `config.yaml` — configuration
-4. `collection_icons/` — collection icons (if any)
+1. `data/` — database files
+2. `pixiv-download/` — downloaded files
+3. `state/` — runtime state
+4. `config/` — configuration files
+5. `collection_icons/` — collection icons (if any)
 
 ### Q: How to upgrade?
 

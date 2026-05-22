@@ -244,19 +244,23 @@ After the first launch, the following files will be generated in the working dir
 
 ```
 Working Directory/
-├── config.yaml              # Runtime configuration
-├── config/                  # Configuration backup
-├── pixiv-download/          # Download storage directory (default)
-│   ├── pixiv_download.db    # SQLite database
-│   ├── artwork-{id}/        # Artwork directories
-│   ├── novel-{id}/          # Novel directories
+├── config/                      # Runtime configuration directory
+│   ├── config.yaml              # Main configuration file
+│   └── image_classifier.properties  # Image classifier settings
+├── state/                       # Runtime state directory
+│   ├── setup_config.json        # Account/setup configuration
+│   └── batch_state.json         # Batch download state
+├── data/                        # Database directory
+│   └── pixiv_download.db        # SQLite database
+├── pixiv-download/              # Downloaded files (default root)
+│   ├── artwork-{id}/            # Artwork directories
+│   ├── novel-{id}/              # Novel directories
+│   ├── novel-series-{id}/       # Novel series
 │   └── ...
-├── data/                    # Database files
-├── log/                     # Runtime logs
-├── state/                   # Runtime state (setup_config.json, etc.)
-├── build/                   # Build artifacts (dev mode only)
-├── collection_icons/        # Custom collection icons
-└── tools/ffmpeg/            # Bundled FFmpeg (installer version)
+├── log/                         # Runtime logs
+├── collection_icons/            # Custom collection icons
+├── _gui/                        # GUI onboarding state
+└── _tts/                        # TTS cache (optional)
 ```
 
 ---

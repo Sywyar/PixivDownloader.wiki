@@ -105,7 +105,7 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
 | **框架** | Spring Boot 3.5.7 |
 | **数据库** | SQLite (WAL 模式) |
 | **默认端口** | 6999 |
-| **最新版本** | v1.8.2 |
+| **最新版本** | v1.9.0 |
 
 ## 免责声明
 

@@ -105,7 +105,7 @@ Visit `http://localhost:6999/pixiv-batch.html` to begin batch downloading.
 | **Framework** | Spring Boot 3.5.7 |
 | **Database** | SQLite (WAL mode) |
 | **Default Port** | 6999 |
-| **Latest Version** | v1.8.2 |
+| **Latest Version** | v1.9.0 |
 
 ## Disclaimer
 
