@@ -53,15 +53,16 @@ nohup java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui > app.lo
 > **无头/`--no-gui` 模式下首次启动必须先完成 setup**：服务器上没有 GUI 引导、`setup.html` 又只允许本机访问，因此从 v1.10.0 起，未完成首次初始化时 `--no-gui` 启动会被中止并提示使用 CLI 命令。请先执行：
 >
 > ```bash
-> # 交互式：依次输入用户名、密码、运行模式 (solo|multi)
+> # 交互式：依次输入用户名、密码、运行模式 (solo|multi)，并配置 HTTP 代理（是否启用、主机、端口）
 > java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
 >
 > # 或一行非交互（密码会出现在 shell 历史/进程列表，仅用于自动化脚本）
 > java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup \
->     --username=admin --password='YourPassword123' --mode=solo
+>     --username=admin --password='YourPassword123' --mode=solo \
+>     --proxy-enabled=true --proxy-host=127.0.0.1 --proxy-port=7890
 > ```
 >
-> 后续可用 `--change-password` 修改密码、`--reset-password` 在忘记密码时重置密码。详见 [使用指南 → 启动参数](zh-Usage-Guide)。
+> 代理用于后端的全部对外访问（访问 Pixiv 与下载作品、在线更新、下载内置 FFmpeg、在线 TTS）；省略 `--proxy-*` 时会交互式询问，无需代理可加 `--proxy-enabled=false`。后续可用 `--change-password` 修改密码、`--reset-password` 在忘记密码时重置密码。详见 [使用指南 → 启动参数](zh-Usage-Guide)。
 
 ---
 
@@ -111,7 +112,8 @@ nohup java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui > app.lo
 ```bash
 # 在仓库根目录（含 Dockerfile / docker-compose.yml）执行
 docker compose run --rm app --setup
-# 交互式依次输入：用户名、密码、运行模式 (solo|multi)，写入 state/setup_config.json
+# 交互式依次输入：用户名、密码、运行模式 (solo|multi)，并配置 HTTP 代理（是否启用、主机、端口）
+# 账号写入 state/setup_config.json，代理写入 config/config.yaml
 ```
 
 > [!WARNING]
@@ -129,7 +131,18 @@ docker compose down          # 停止
 
 ### 4. 代理配置（关键）
 
-本应用需经代理访问 Pixiv。`config.yaml` 默认 `proxy.host: 127.0.0.1`，在容器内指向容器自身、不可达。`docker-compose.yml` 已声明 `host.docker.internal -> 宿主网关`，初始化后请编辑挂载出的 `config/config.yaml`：
+本应用的全部对外访问都经此代理：访问 Pixiv 与下载作品、在线更新、下载内置 FFmpeg、在线 TTS。`config.yaml` 默认 `proxy.host: 127.0.0.1`，在容器内指向容器自身、不可达。`docker-compose.yml` 已声明 `host.docker.internal -> 宿主网关`。
+
+推荐在上面第 2 步 `--setup` 时直接配置代理（无需事后编辑文件）：
+
+```bash
+# 复用宿主机上运行的代理（端口沿用，如 7890）
+docker compose run --rm app --setup --proxy-host=host.docker.internal --proxy-port=7890
+# 若无需代理（已有其它出网路径），加：
+#   --proxy-enabled=false
+```
+
+也可初始化后编辑挂载出的 `config/config.yaml`：
 
 ```yaml
 proxy.host: host.docker.internal   # 复用宿主机上运行的代理（端口沿用，如 7890）

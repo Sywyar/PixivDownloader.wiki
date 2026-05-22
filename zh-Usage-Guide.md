@@ -27,7 +27,7 @@ PixivDownload.exe
 
 | 命令 | 用途 |
 |------|------|
-| `--setup` | 首次初始化：管理员用户名 + 密码 + 运行模式（solo/multi） |
+| `--setup` | 首次初始化：管理员用户名 + 密码 + 运行模式（solo/multi）+ HTTP 代理（是否启用 / 主机 / 端口） |
 | `--change-password` | 修改管理员密码（需要先输入当前密码） |
 | `--reset-password` | 忘记密码时强制重置（不校验当前密码） |
 
@@ -38,18 +38,24 @@ PixivDownload.exe
 | `--username=<name>` | `--setup` | 管理员用户名 |
 | `--password=<pwd>` | `--setup` | 管理员密码（至少 6 位） |
 | `--mode=<solo\|multi>` | `--setup` | 运行模式 |
+| `--proxy-enabled=<true\|false>` | `--setup` | 是否启用 HTTP 代理；省略时交互式询问 |
+| `--proxy-host=<host>` | `--setup` | 代理主机（默认 `127.0.0.1`） |
+| `--proxy-port=<port>` | `--setup` | 代理端口（默认 `7890`） |
 | `--old-password=<pwd>` | `--change-password` | 当前密码 |
 | `--new-password=<pwd>` | `--change-password` / `--reset-password` | 新密码 |
+
+> 代理用于后端的全部对外访问：访问 Pixiv 与下载作品、在线更新、下载内置 FFmpeg、在线 TTS。Docker 等无法连到宿主机代理的环境，可用 `--proxy-enabled=false` 关闭，或 `--proxy-host=host.docker.internal` 指向宿主网关。
 
 示例：
 
 ```bash
-# 交互式首次初始化
+# 交互式首次初始化（依次询问账号/模式/代理）
 java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
 
 # 一键完成首次初始化（密码会出现在 shell 历史/进程列表）
 java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup \
-    --username=admin --password='YourPassword123' --mode=solo
+    --username=admin --password='YourPassword123' --mode=solo \
+    --proxy-enabled=true --proxy-host=127.0.0.1 --proxy-port=7890
 
 # 修改密码（交互式）
 java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --change-password
@@ -110,7 +116,7 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui
 
 ## 配置代理
 
-后端通过 HTTP 代理访问 Pixiv CDN，需配置代理。
+后端的全部对外访问都经此 HTTP 代理：访问 Pixiv 与下载作品、在线更新（检查/下载新版本）、下载内置 FFmpeg、在线 TTS（听书的 Edge 神经语音）。首次安装向导（网页 `setup.html`、桌面 GUI 引导、CLI `--setup`）会引导配置代理；之后也可随时修改。
 
 ### GUI 方式
 
@@ -119,7 +125,7 @@ GUI →「配置」→「代理」区域，编辑：
 - `proxy.host`：代理地址（默认 `127.0.0.1`）
 - `proxy.port`：代理端口（默认 `7890`）
 
-修改后点击保存，部分配置支持**热重载**（界面标注），代理配置需**重启服务**生效。
+修改后点击保存，代理配置**支持热重载**，保存后立即生效，无需重启服务。
 
 ### 配置文件方式
 

@@ -73,10 +73,10 @@ The wizard asks for the new password twice (≥ 6 characters). After a successfu
 ### Q: Downloads still fail after configuring proxy
 
 **A**:
-1. Confirm proxy settings have been saved
-2. **Restart the service** for proxy settings to take effect (proxy settings don't support hot reload)
-3. Verify the proxy works: visit `https://i.pximg.net/` through the proxy in your browser
-4. Check if the firewall allows the proxy port
+1. Confirm proxy settings have been saved (after saving in the GUI or configuring via CLI `--setup`, proxy settings **support hot reload** and take effect immediately, no restart needed; if you hand-edit `config.yaml` directly, restart the service or click Save in the GUI to trigger a hot reload)
+2. Verify the proxy works: visit `https://i.pximg.net/` through the proxy in your browser
+3. Check if the firewall allows the proxy port
+4. Note: the proxy is used for all outbound access (Pixiv, online updates, FFmpeg download, online TTS), so these issues affect those features too
 
 ### Q: All users rate-limited when deployed behind reverse proxy
 

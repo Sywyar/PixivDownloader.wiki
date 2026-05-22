@@ -71,6 +71,8 @@ PixivDownload.exe
 java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
 ```
 
+三种方式都会在填写账号与模式后引导配置 HTTP 代理（是否启用、主机、端口）——代理用于后端的全部对外访问（Pixiv、在线更新、下载 FFmpeg、在线 TTS）。
+
 无论哪种方式都要填写管理员账号并选择使用模式：
 
 | 模式 | 适用场景 |

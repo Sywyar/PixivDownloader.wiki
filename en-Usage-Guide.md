@@ -27,7 +27,7 @@ For server / Docker setups without a desktop browser — where `setup.html` only
 
 | Command | Purpose |
 |---------|---------|
-| `--setup` | First-time setup: admin username + password + run mode (solo/multi) |
+| `--setup` | First-time setup: admin username + password + run mode (solo/multi) + HTTP proxy (enable / host / port) |
 | `--change-password` | Change admin password (current password is verified first) |
 | `--reset-password` | Reset admin password (skips current-password check; for forgotten passwords) |
 
@@ -38,18 +38,24 @@ Optional flags (for automation; omit to enter the interactive prompt):
 | `--username=<name>` | `--setup` | Admin username |
 | `--password=<pwd>` | `--setup` | Admin password (≥ 6 characters) |
 | `--mode=<solo\|multi>` | `--setup` | Run mode |
+| `--proxy-enabled=<true\|false>` | `--setup` | Whether to enable the HTTP proxy; prompts interactively when omitted |
+| `--proxy-host=<host>` | `--setup` | Proxy host (default `127.0.0.1`) |
+| `--proxy-port=<port>` | `--setup` | Proxy port (default `7890`) |
 | `--old-password=<pwd>` | `--change-password` | Current password |
 | `--new-password=<pwd>` | `--change-password` / `--reset-password` | New password |
+
+> The proxy is used for all of the backend's outbound access: reaching Pixiv and downloading works, online updates, downloading the bundled FFmpeg, and online TTS. In environments that cannot reach a proxy on the host (e.g. Docker), pass `--proxy-enabled=false` to turn it off, or `--proxy-host=host.docker.internal` to point at the host gateway.
 
 Examples:
 
 ```bash
-# Interactive first-time setup
+# Interactive first-time setup (prompts for account/mode/proxy in turn)
 java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
 
 # One-shot first-time setup (password appears in shell history / process list)
 java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup \
-    --username=admin --password='YourPassword123' --mode=solo
+    --username=admin --password='YourPassword123' --mode=solo \
+    --proxy-enabled=true --proxy-host=127.0.0.1 --proxy-port=7890
 
 # Change password (interactive)
 java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --change-password
@@ -110,7 +116,7 @@ If the host does have a desktop environment, the legacy flow still works: a firs
 
 ## Configuring Proxy
 
-The backend accesses Pixiv CDN via HTTP proxy. Proxy configuration is required.
+All of the backend's outbound traffic goes through this HTTP proxy: accessing Pixiv and downloading works, online updates (checking/downloading new versions), downloading the bundled FFmpeg, and online TTS (the Edge neural voices used by "Listen"). The first-run setup wizard (web `setup.html`, desktop GUI onboarding, CLI `--setup`) walks you through configuring the proxy; you can also change it anytime afterwards.
 
 ### Via GUI
 
@@ -119,7 +125,7 @@ GUI → "Configuration" → "Proxy" section, edit:
 - `proxy.host`: Proxy address (default `127.0.0.1`)
 - `proxy.port`: Proxy port (default `7890`)
 
-Click save after editing. Some settings support **hot reload** (marked in UI). Proxy settings require **service restart**.
+Click save after editing. Proxy settings **support hot reload** and take effect immediately — no service restart needed.
 
 ### Via Config File
 

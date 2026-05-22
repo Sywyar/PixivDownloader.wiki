@@ -71,6 +71,8 @@ The setup entry point depends on how you launch the app:
 java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
 ```
 
+All three paths then walk you through configuring the HTTP proxy (enable, host, port) after the account and mode — the proxy is used for all of the backend's outbound access (Pixiv, online updates, FFmpeg download, online TTS).
+
 Either way, fill in admin credentials and choose a usage mode:
 
 | Mode | Use Case |

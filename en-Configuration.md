@@ -40,23 +40,25 @@ Maximum concurrent novel downloads. **Hot-reload supported**.
 
 ### Proxy Configuration
 
+All of the backend's outbound traffic goes through this HTTP proxy: accessing Pixiv and downloading works, online updates (checking/downloading new versions), downloading the bundled FFmpeg, and online TTS (the Edge neural voices used by "Listen"). The first-run setup wizard (web `setup.html`, desktop GUI onboarding, CLI `--setup`) walks you through configuring the proxy.
+
 ```yaml
 proxy.enabled: true
 ```
-Enable HTTP proxy. **Requires restart** after change.
+Enable HTTP proxy. **Hot-reload supported**.
 
 ```yaml
 proxy.host: 127.0.0.1
 ```
-Proxy server address. **Requires restart** after change.
+Proxy server address. **Hot-reload supported**.
 
 ```yaml
 proxy.port: 7890
 ```
-Proxy server port. **Requires restart** after change.
+Proxy server port. **Hot-reload supported**.
 
 > [!TIP]
-> The FFmpeg download button in the GUI will preferentially reuse this proxy configuration for fetching FFmpeg release packages from GitHub.
+> The FFmpeg download button in the GUI also reuses this proxy configuration for fetching FFmpeg release packages from GitHub.
 
 ---
 
@@ -267,7 +269,7 @@ The following settings can be changed via GUI and take effect **without restart*
 
 | Setting | Hot Reload |
 |---------|:----------:|
-| `proxy.*` | ❌ Requires restart |
+| `proxy.*` | ✅ |
 | `multi-mode.quota.*` | ✅ |
 | `multi-mode.request-limit-minute` | ✅ |
 | `multi-mode.static-resource-request-limit-minute` | ✅ |

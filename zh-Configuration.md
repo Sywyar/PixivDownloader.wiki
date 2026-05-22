@@ -40,23 +40,25 @@ download.novel-max-concurrent: 10
 
 ### 代理配置
 
+后端的全部对外访问都经此 HTTP 代理：访问 Pixiv 与下载作品、在线更新（检查/下载新版本）、下载内置 FFmpeg、在线 TTS（听书的 Edge 神经语音）。首次安装向导（网页 `setup.html`、桌面 GUI 引导、CLI `--setup`）会引导配置代理。
+
 ```yaml
 proxy.enabled: true
 ```
-是否启用 HTTP 代理。修改后**需重启**。
+是否启用 HTTP 代理。**支持热重载**。
 
 ```yaml
 proxy.host: 127.0.0.1
 ```
-代理服务器地址。修改后**需重启**。
+代理服务器地址。**支持热重载**。
 
 ```yaml
 proxy.port: 7890
 ```
-代理服务器端口。修改后**需重启**。
+代理服务器端口。**支持热重载**。
 
 > [!TIP]
-> GUI 中的 FFmpeg 下载按钮会优先复用此代理配置，便于拉取 GitHub 上的 FFmpeg 发布包。
+> GUI 中的 FFmpeg 下载按钮同样复用此代理配置，便于拉取 GitHub 上的 FFmpeg 发布包。
 
 ---
 
@@ -267,7 +269,7 @@ update.check-nightly: false
 
 | 配置项 | 热重载 |
 |--------|:------:|
-| `proxy.*` | ❌ 需重启 |
+| `proxy.*` | ✅ |
 | `multi-mode.quota.*` | ✅ |
 | `multi-mode.request-limit-minute` | ✅ |
 | `multi-mode.static-resource-request-limit-minute` | ✅ |

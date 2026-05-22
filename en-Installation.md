@@ -53,16 +53,17 @@ nohup java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui > app.lo
 > **Headless / `--no-gui` mode requires setup to be completed first.** There is no GUI wizard on a server, and `setup.html` only accepts local connections. Starting with v1.10.0, attempting `--no-gui` before first-time setup aborts startup and prints a CLI hint. Run setup first:
 >
 > ```bash
-> # Interactive: prompts for username, password, and run mode (solo|multi)
+> # Interactive: prompts for username, password, run mode (solo|multi), and HTTP proxy (enable, host, port)
 > java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
 >
 > # One-shot non-interactive (the password is visible in shell history / process list;
 > # use this only for automation scripts)
 > java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup \
->     --username=admin --password='YourPassword123' --mode=solo
+>     --username=admin --password='YourPassword123' --mode=solo \
+>     --proxy-enabled=true --proxy-host=127.0.0.1 --proxy-port=7890
 > ```
 >
-> Use `--change-password` to change the password later, or `--reset-password` if it was forgotten. See [Usage Guide → Launch Parameters](en-Usage-Guide).
+> The proxy is used for all of the backend's outbound access (reaching Pixiv and downloading works, online updates, downloading the bundled FFmpeg, online TTS); when the `--proxy-*` flags are omitted it prompts interactively, and you can pass `--proxy-enabled=false` if no proxy is needed. Use `--change-password` to change the password later, or `--reset-password` if it was forgotten. See [Usage Guide → Launch Parameters](en-Usage-Guide).
 
 ---
 
@@ -112,7 +113,8 @@ There is no desktop GUI inside the container, and `setup.html` only accepts loca
 ```bash
 # Run from the repo root (which contains Dockerfile / docker-compose.yml)
 docker compose run --rm app --setup
-# Interactive prompts: username, password, run mode (solo|multi); writes state/setup_config.json
+# Interactive prompts: username, password, run mode (solo|multi), and HTTP proxy (enable, host, port)
+# Account is written to state/setup_config.json; the proxy goes into config/config.yaml
 ```
 
 > [!WARNING]
@@ -130,7 +132,18 @@ Then open `http://<host-ip>:6999/` in a browser. Login, monitor, and gallery pag
 
 ### 4. Proxy Configuration (important)
 
-This app reaches Pixiv through a proxy. `config.yaml` defaults to `proxy.host: 127.0.0.1`, which inside the container points at the container itself and is unreachable. `docker-compose.yml` already declares `host.docker.internal -> host gateway`; after setup, edit the mounted `config/config.yaml`:
+All of the app's outbound access goes through this proxy: reaching Pixiv and downloading works, online updates, downloading the bundled FFmpeg, and online TTS. `config.yaml` defaults to `proxy.host: 127.0.0.1`, which inside the container points at the container itself and is unreachable. `docker-compose.yml` already declares `host.docker.internal -> host gateway`.
+
+The recommended approach is to configure the proxy right in step 2's `--setup` (no need to edit files afterwards):
+
+```bash
+# Reuse the proxy running on the host (keep the port, e.g. 7890)
+docker compose run --rm app --setup --proxy-host=host.docker.internal --proxy-port=7890
+# If no proxy is needed (you have another route out), add:
+#   --proxy-enabled=false
+```
+
+You can also edit the mounted `config/config.yaml` after setup:
 
 ```yaml
 proxy.host: host.docker.internal   # reuse the proxy running on the host (keep the port, e.g. 7890)
