@@ -275,11 +275,26 @@ Enter `pixiv-showcase.html` from detail page for immersive browsing.
 
 ---
 
+## Statistics Dashboard
+
+Visit `http://localhost:6999/pixiv-stats.html` (also reachable from the "Stats" sidebar entry). **Admin-only** (login required in both `solo` and `multi` modes; not visible to regular or invited guests).
+
+Read-only visualizations built from locally downloaded data:
+
+- **Overview cards**: total artworks / images / novels / authors / tags / series / archived (moved) count
+- **Downloads by month**: line chart grouped by artwork download time
+- **Top authors by downloads**: bar list; click to jump to the gallery filtered by that author
+- **Popular-tag cloud**: font size scales with usage; click to jump to the gallery filtered by that tag
+
+Supports English/Chinese and dark mode, with the same sidebar as the gallery.
+
+---
+
 ## Novel Gallery
 
 Visit `http://localhost:6999/pixiv-novel-gallery.html`.
 
-Supports search, filter, and sort with a similar interaction pattern to the artwork gallery.
+Supports search, filter, and sort with a similar interaction pattern to the artwork gallery. In addition to the artwork gallery's search scopes, it offers a **"Body text"** scope: full-text search over downloaded novel bodies (backed by a local full-text index), combinable with age-rating / AI / tag / author / series filters.
 
 ### Novel Reading
 
