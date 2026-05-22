@@ -301,7 +301,7 @@ Click the **🎧 Listen** button at the top of the novel page to read the text a
 - **Audio cached locally**: audio synthesized by the online engine is persisted in the browser (IndexedDB) and reused across reloads/restarts — pausing/resuming, stopping/replaying, and seeking between paragraphs never re-synthesize. Up to 100 novels are cached
 
 > [!NOTE]
-> Visitors using an invite link can also use the online engine, but are rate-limited by `multi-mode.tts-request-limit-minute` (admins and the browser engine are not limited). Guest invites are independent of the solo/multi run mode — they work in both. The browser engine runs entirely in the frontend — no server resources, no network.
+> Visitors using an invite link can also use the online engine, but are rate-limited by `guest-invite.tts-request-limit-minute` (admins and the browser engine are not limited). Guest invites are independent of the solo/multi run mode — they work in both. The browser engine runs entirely in the frontend — no server resources, no network.
 
 ### Series Compilation
 

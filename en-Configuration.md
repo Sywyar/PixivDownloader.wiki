@@ -128,20 +128,32 @@ Maximum API requests per guest per minute. **Hot-reload supported**.
 ```yaml
 multi-mode.static-resource-request-limit-minute: 1200
 ```
-Maximum static resource requests per guest per minute. TCP source IP-based limiting, up to 50000 unique IPs. **Hot-reload supported**.
-
-```yaml
-multi-mode.tts-request-limit-minute: 30
-```
-Maximum online TTS (speech synthesis) requests per minute per invited-guest session. `0` = unlimited; admins and the browser built-in voice engine are not limited. **Hot-reload supported**.
-
-> [!NOTE]
-> This applies to **visitors holding an invite session**. Guest invites are independent of the solo/multi run mode (they work in both), so this limit applies in both modes — the key merely keeps the `multi-mode.*` prefix; it is not multi-mode-only.
+Maximum static resource requests per guest per minute. TCP source IP-based limiting, up to 50000 unique IPs. Applies only to unauthenticated multi-mode guests (invited-guest static resource limiting is under `guest-invite.*` below). **Hot-reload supported**.
 
 ```yaml
 multi-mode.limit-page: 3
 ```
 Results per page limit in search mode. **Hot-reload supported**.
+
+#### Invited-guest rate limiting (`guest-invite.*`)
+
+> [!NOTE]
+> The limits below apply to **visitors holding an invite session**. Guest invites are independent of the solo/multi run mode (they work in both), so these limits apply in both modes and are **counted per invite code** (the same code shares one quota across browsers). Admins / the solo owner are never limited.
+
+```yaml
+guest-invite.request-limit-minute: 300
+```
+Maximum API requests per minute per invite code for invited guests. `0` = unlimited. **Hot-reload supported**.
+
+```yaml
+guest-invite.static-resource-request-limit-minute: 1200
+```
+Maximum static resource requests per minute per invite code for invited guests. `0` = unlimited. **Hot-reload supported**.
+
+```yaml
+guest-invite.tts-request-limit-minute: 30
+```
+Maximum online TTS (speech synthesis) requests per minute per invite code for invited guests. `0` = unlimited; admins and the browser built-in voice engine are not limited. **Hot-reload supported**.
 
 > [!WARNING]
 > **Rate Limiting Notes for Multi-mode Behind Reverse Proxy/CDN**
@@ -273,8 +285,10 @@ The following settings can be changed via GUI and take effect **without restart*
 | `multi-mode.quota.*` | ✅ |
 | `multi-mode.request-limit-minute` | ✅ |
 | `multi-mode.static-resource-request-limit-minute` | ✅ |
-| `multi-mode.tts-request-limit-minute` | ✅ |
 | `multi-mode.limit-page` | ✅ |
+| `guest-invite.request-limit-minute` | ✅ |
+| `guest-invite.static-resource-request-limit-minute` | ✅ |
+| `guest-invite.tts-request-limit-minute` | ✅ |
 | `multi-mode.post-download-mode` | ✅ |
 | `multi-mode.delete-after-hours` | ✅ |
 | `download.user-flat-folder` | ✅ |
@@ -325,8 +339,12 @@ multi-mode.delete-after-hours: 72
 
 multi-mode.request-limit-minute: 300
 multi-mode.static-resource-request-limit-minute: 1200
-multi-mode.tts-request-limit-minute: 30
 multi-mode.limit-page: 3
+
+# --- Invited-guest rate limits (apply to invited guests in both solo and multi mode, counted per invite code) ---
+guest-invite.request-limit-minute: 300
+guest-invite.static-resource-request-limit-minute: 1200
+guest-invite.tts-request-limit-minute: 30
 
 # --- Login Security ---
 setup.login-rate-limit-minute: 10
