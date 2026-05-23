@@ -333,6 +333,7 @@ Generate EPUB compilations from novel series pages or during download:
 ### Status Page
 
 - Real-time service status monitoring
+- Pixiv connectivity check (uses the current proxy settings from the backend, showing HTTP status and latency)
 - Manage backend start/stop
 - Quick page shortcuts (batch download, monitor, gallery)
 - Auto-start on boot toggle

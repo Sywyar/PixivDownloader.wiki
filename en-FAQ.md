@@ -211,6 +211,12 @@ multi-mode.quota.limit-image: 10  # Artworks with >10 images consume proportiona
 3. Try repair with SQLite: `sqlite3 pixiv_download.db "PRAGMA integrity_check;"`
 4. If irreparable, delete the database files and restart (downloaded files unaffected), but gallery data will be lost
 
+### Q: I lost / migrated the database. Will already-downloaded works be redownloaded?
+
+**A**: No. When redownloading an artwork, if the database has no record for it but `{download-root}/{artworkId}/` already contains image files named with the **default** filename template (`{artwork_id}_p{page}.{ext}`, e.g. `123456_p0.jpg`), a database record will be reconstructed from the actual page count and extensions found on disk, and the redownload will be skipped. The recovered work then shows up in the gallery exactly like a normally-downloaded one.
+
+Caveat: only files matching the **default** filename template are recognized. Files saved under a custom template are not, and will be redownloaded. Metadata (title, author, tags, …) cannot be recovered offline either — the gallery will display the work with missing fields; use the "Database backfill tool" to fill them in later.
+
 ### Q: How to back up data?
 
 **A**: Back up the following:
