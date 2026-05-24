@@ -184,25 +184,27 @@ Enable periodic maintenance tasks. Setting to `false` disables both scheduling a
 
 ```yaml
 maintenance.monday.enabled: true
-maintenance.monday.time: 10:00
+maintenance.monday.time: "10:00"
 ```
 Monday maintenance switch and start time (HH:mm 24-hour format, local time zone). Monday is enabled by default; other weekdays default to disabled. **Hot-reload supported**.
 
 ```yaml
 maintenance.tuesday.enabled: false
-maintenance.tuesday.time: 10:00
+maintenance.tuesday.time: "10:00"
 maintenance.wednesday.enabled: false
-maintenance.wednesday.time: 10:00
+maintenance.wednesday.time: "10:00"
 maintenance.thursday.enabled: false
-maintenance.thursday.time: 10:00
+maintenance.thursday.time: "10:00"
 maintenance.friday.enabled: false
-maintenance.friday.time: 10:00
+maintenance.friday.time: "10:00"
 maintenance.saturday.enabled: false
-maintenance.saturday.time: 10:00
+maintenance.saturday.time: "10:00"
 maintenance.sunday.enabled: false
-maintenance.sunday.time: 10:00
+maintenance.sunday.time: "10:00"
 ```
-Per-weekday maintenance switch and start time. Multiple weekdays can be enabled with different start times. Non-local admin requests return 503 during maintenance. **Hot-reload supported**.
+Per-weekday maintenance switch and start time. Multiple weekdays can be enabled with different start times. During maintenance all requests are intercepted: page requests redirect to a maintenance page, API requests return 503. **Hot-reload supported**.
+
+> ⚠️ Time values must be quoted in `config.yaml` (e.g. `"23:50"`), otherwise YAML parses them as sexagesimal integers, causing errors. Editing via the GUI handles quoting automatically.
 
 ---
 

@@ -184,25 +184,27 @@ maintenance.enabled: true
 
 ```yaml
 maintenance.monday.enabled: true
-maintenance.monday.time: 10:00
+maintenance.monday.time: "10:00"
 ```
 周一的维护开关和时间（HH:mm 24 小时制，本机时区）。默认周一启用，其余星期默认关闭。**支持热重载**。
 
 ```yaml
 maintenance.tuesday.enabled: false
-maintenance.tuesday.time: 10:00
+maintenance.tuesday.time: "10:00"
 maintenance.wednesday.enabled: false
-maintenance.wednesday.time: 10:00
+maintenance.wednesday.time: "10:00"
 maintenance.thursday.enabled: false
-maintenance.thursday.time: 10:00
+maintenance.thursday.time: "10:00"
 maintenance.friday.enabled: false
-maintenance.friday.time: 10:00
+maintenance.friday.time: "10:00"
 maintenance.saturday.enabled: false
-maintenance.saturday.time: 10:00
+maintenance.saturday.time: "10:00"
 maintenance.sunday.enabled: false
-maintenance.sunday.time: 10:00
+maintenance.sunday.time: "10:00"
 ```
-周一至周日的维护开关和时间。可为多个星期分别启用并指定不同的维护开始时间。维护期间非本地管理员请求返回 503。**支持热重载**。
+周一至周日的维护开关和时间。可为多个星期分别启用并指定不同的维护开始时间。维护期间所有请求被拦截：页面请求重定向到维护提示页，API 请求返回 503。**支持热重载**。
+
+> ⚠️ 时间值在 `config.yaml` 中需要加双引号（如 `"23:50"`），否则会被 YAML 解析为六十进制数字导致错误。通过 GUI 修改时会自动处理。
 
 ---
 
