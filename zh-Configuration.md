@@ -180,7 +180,29 @@ setup.login-rate-limit-minute: 10
 ```yaml
 maintenance.enabled: true
 ```
-是否启用定期维护任务。维护任务每周一 10:00 运行，期间非本地管理员请求返回 503。设为 `false` 后同时禁用调度和手动触发端点。**支持热重载**。
+是否启用定期维护任务。设为 `false` 后同时禁用调度和手动触发端点。**支持热重载**。
+
+```yaml
+maintenance.monday.enabled: true
+maintenance.monday.time: 10:00
+```
+周一的维护开关和时间（HH:mm 24 小时制，本机时区）。默认周一启用，其余星期默认关闭。**支持热重载**。
+
+```yaml
+maintenance.tuesday.enabled: false
+maintenance.tuesday.time: 10:00
+maintenance.wednesday.enabled: false
+maintenance.wednesday.time: 10:00
+maintenance.thursday.enabled: false
+maintenance.thursday.time: 10:00
+maintenance.friday.enabled: false
+maintenance.friday.time: 10:00
+maintenance.saturday.enabled: false
+maintenance.saturday.time: 10:00
+maintenance.sunday.enabled: false
+maintenance.sunday.time: 10:00
+```
+周一至周日的维护开关和时间。可为多个星期分别启用并指定不同的维护开始时间。维护期间非本地管理员请求返回 503。**支持热重载**。
 
 ---
 
@@ -296,6 +318,20 @@ update.check-nightly: false
 | `download.novel-max-concurrent` | ✅ |
 | `setup.login-rate-limit-minute` | ✅ |
 | `maintenance.enabled` | ✅ |
+| `maintenance.monday.enabled` | ✅ |
+| `maintenance.monday.time` | ✅ |
+| `maintenance.tuesday.enabled` | ✅ |
+| `maintenance.tuesday.time` | ✅ |
+| `maintenance.wednesday.enabled` | ✅ |
+| `maintenance.wednesday.time` | ✅ |
+| `maintenance.thursday.enabled` | ✅ |
+| `maintenance.thursday.time` | ✅ |
+| `maintenance.friday.enabled` | ✅ |
+| `maintenance.friday.time` | ✅ |
+| `maintenance.saturday.enabled` | ✅ |
+| `maintenance.saturday.time` | ✅ |
+| `maintenance.sunday.enabled` | ✅ |
+| `maintenance.sunday.time` | ✅ |
 | `server.ssl.*` | ❌ 需重启 |
 | `ssl.*` | ❌ 需重启 |
 | `app.language` | ✅ |
@@ -351,6 +387,20 @@ setup.login-rate-limit-minute: 10
 
 # --- 维护 ---
 maintenance.enabled: true
+maintenance.monday.enabled: true
+maintenance.monday.time: 10:00
+maintenance.tuesday.enabled: false
+maintenance.tuesday.time: 10:00
+maintenance.wednesday.enabled: false
+maintenance.wednesday.time: 10:00
+maintenance.thursday.enabled: false
+maintenance.thursday.time: 10:00
+maintenance.friday.enabled: false
+maintenance.friday.time: 10:00
+maintenance.saturday.enabled: false
+maintenance.saturday.time: 10:00
+maintenance.sunday.enabled: false
+maintenance.sunday.time: 10:00
 
 # --- SSL/HTTPS ---
 ssl.domain: localhost

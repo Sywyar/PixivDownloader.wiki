@@ -180,7 +180,29 @@ Maximum login attempts per IP per minute on the login endpoint. `0` means no lim
 ```yaml
 maintenance.enabled: true
 ```
-Enable periodic maintenance tasks. Tasks run every Monday at 10:00; non-local admin requests return 503 during maintenance. Setting to `false` disables both scheduling and the manual trigger endpoint. **Hot-reload supported**.
+Enable periodic maintenance tasks. Setting to `false` disables both scheduling and the manual trigger endpoint. **Hot-reload supported**.
+
+```yaml
+maintenance.monday.enabled: true
+maintenance.monday.time: 10:00
+```
+Monday maintenance switch and start time (HH:mm 24-hour format, local time zone). Monday is enabled by default; other weekdays default to disabled. **Hot-reload supported**.
+
+```yaml
+maintenance.tuesday.enabled: false
+maintenance.tuesday.time: 10:00
+maintenance.wednesday.enabled: false
+maintenance.wednesday.time: 10:00
+maintenance.thursday.enabled: false
+maintenance.thursday.time: 10:00
+maintenance.friday.enabled: false
+maintenance.friday.time: 10:00
+maintenance.saturday.enabled: false
+maintenance.saturday.time: 10:00
+maintenance.sunday.enabled: false
+maintenance.sunday.time: 10:00
+```
+Per-weekday maintenance switch and start time. Multiple weekdays can be enabled with different start times. Non-local admin requests return 503 during maintenance. **Hot-reload supported**.
 
 ---
 
@@ -296,6 +318,20 @@ The following settings can be changed via GUI and take effect **without restart*
 | `download.novel-max-concurrent` | ✅ |
 | `setup.login-rate-limit-minute` | ✅ |
 | `maintenance.enabled` | ✅ |
+| `maintenance.monday.enabled` | ✅ |
+| `maintenance.monday.time` | ✅ |
+| `maintenance.tuesday.enabled` | ✅ |
+| `maintenance.tuesday.time` | ✅ |
+| `maintenance.wednesday.enabled` | ✅ |
+| `maintenance.wednesday.time` | ✅ |
+| `maintenance.thursday.enabled` | ✅ |
+| `maintenance.thursday.time` | ✅ |
+| `maintenance.friday.enabled` | ✅ |
+| `maintenance.friday.time` | ✅ |
+| `maintenance.saturday.enabled` | ✅ |
+| `maintenance.saturday.time` | ✅ |
+| `maintenance.sunday.enabled` | ✅ |
+| `maintenance.sunday.time` | ✅ |
 | `server.ssl.*` | ❌ Requires restart |
 | `ssl.*` | ❌ Requires restart |
 | `app.language` | ✅ |
@@ -351,6 +387,20 @@ setup.login-rate-limit-minute: 10
 
 # --- Maintenance ---
 maintenance.enabled: true
+maintenance.monday.enabled: true
+maintenance.monday.time: 10:00
+maintenance.tuesday.enabled: false
+maintenance.tuesday.time: 10:00
+maintenance.wednesday.enabled: false
+maintenance.wednesday.time: 10:00
+maintenance.thursday.enabled: false
+maintenance.thursday.time: 10:00
+maintenance.friday.enabled: false
+maintenance.friday.time: 10:00
+maintenance.saturday.enabled: false
+maintenance.saturday.time: 10:00
+maintenance.sunday.enabled: false
+maintenance.sunday.time: 10:00
 
 # --- SSL/HTTPS ---
 ssl.domain: localhost
