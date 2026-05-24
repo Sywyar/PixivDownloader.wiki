@@ -1,4 +1,4 @@
-# Installation Guide
+﻿# Installation Guide
 
 ## Requirements
 
@@ -28,7 +28,7 @@ java -version
 
 ### 2. Download JAR
 
-Download `PixivDownload-vX.X.X.jar` from [Releases](https://github.com/Sywyar/PixivDownload/releases).
+Download `PixivDownload-vX.X.X.jar` from [Releases](https://github.com/Sywyar/PixivDownloader/releases).
 
 ### 3. Launch
 
@@ -71,7 +71,7 @@ nohup java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui > app.lo
 
 ### 1. Download and Run Installer
 
-Download `PixivDownload-x.x.x-win-x64-setup.exe` from [Releases](https://github.com/Sywyar/PixivDownload/releases).
+Download `PixivDownload-x.x.x-win-x64-setup.exe` from [Releases](https://github.com/Sywyar/PixivDownloader/releases).
 
 ### 2. Installation Process
 
@@ -187,7 +187,7 @@ The `STATUS` column of `docker compose ps` shows `healthy`/`unhealthy`.
 
 ### Method 1: One-Click Install via Web UI (Recommended)
 
-1. Start the PixivDownload backend
+1. Start the PixivDownloader backend
 2. Visit `http://localhost:6999/pixiv-batch.html`
 3. Expand the "🧩 Userscripts" card at the top
 4. Click the "⬇ Install" button for the desired script
@@ -197,7 +197,7 @@ The `STATUS` column of `docker compose ps` shows `healthy`/`unhealthy`.
 
 ### Method 2: Download from Release
 
-Download script files from [Releases](https://github.com/Sywyar/PixivDownload/releases) and drag them into Tampermonkey's dashboard.
+Download script files from [Releases](https://github.com/Sywyar/PixivDownloader/releases) and drag them into Tampermonkey's dashboard.
 
 Scripts available in Release:
 

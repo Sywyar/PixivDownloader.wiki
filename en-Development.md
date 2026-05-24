@@ -1,4 +1,4 @@
-# Development Guide
+﻿# Development Guide
 
 ## Environment Setup
 
@@ -25,8 +25,8 @@
 ## Project Structure
 
 ```
-PixivDownload/
-├── src/main/java/top/sywyar/pixivdownload/
+PixivDownloader/
+├── src/main/java/top/sywyar/PixivDownloader/
 │   ├── author/          # Author metadata persistence
 │   ├── cli/             # Startup argument validation and CLI admin commands (--setup / --change-password / --reset-password / --help)
 │   ├── collection/      # Collection management
@@ -66,15 +66,15 @@ PixivDownload/
 
 ## Fork & Branching
 
-1. **Fork the repo**: Visit [GitHub](https://github.com/Sywyar/PixivDownload), click Fork
+1. **Fork the repo**: Visit [GitHub](https://github.com/Sywyar/PixivDownloader), click Fork
 2. **Clone your fork**:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/PixivDownload.git
-   cd PixivDownload
+   git clone https://github.com/YOUR_USERNAME/PixivDownloader.git
+   cd PixivDownloader
    ```
 3. **Add upstream**:
    ```bash
-   git remote add upstream https://github.com/Sywyar/PixivDownload.git
+   git remote add upstream https://github.com/Sywyar/PixivDownloader.git
    git fetch upstream
    ```
 4. **Create a feature branch**:

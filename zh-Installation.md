@@ -1,4 +1,4 @@
-# 安装指南
+﻿# 安装指南
 
 ## 环境要求
 
@@ -28,7 +28,7 @@ java -version
 
 ### 2. 下载 JAR
 
-从 [Releases](https://github.com/Sywyar/PixivDownload/releases) 下载 `PixivDownload-vX.X.X.jar`。
+从 [Releases](https://github.com/Sywyar/PixivDownloader/releases) 下载 `PixivDownload-vX.X.X.jar`。
 
 ### 3. 启动
 
@@ -70,7 +70,7 @@ nohup java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --no-gui > app.lo
 
 ### 1. 下载并运行安装器
 
-从 [Releases](https://github.com/Sywyar/PixivDownload/releases) 下载 `PixivDownload-x.x.x-win-x64-setup.exe`。
+从 [Releases](https://github.com/Sywyar/PixivDownloader/releases) 下载 `PixivDownload-x.x.x-win-x64-setup.exe`。
 
 ### 2. 安装过程
 
@@ -186,7 +186,7 @@ proxy.host: host.docker.internal   # 复用宿主机上运行的代理（端口�
 
 ### 方式一：通过 Web 管理页一键安装（推荐）
 
-1. 启动 PixivDownload 后端
+1. 启动 PixivDownloader 后端
 2. 访问 `http://localhost:6999/pixiv-batch.html`
 3. 点击页面顶部 「🧩 油猴脚本」卡片展开
 4. 点击对应脚本的「⬇ 安装」按钮
@@ -196,7 +196,7 @@ proxy.host: host.docker.internal   # 复用宿主机上运行的代理（端口�
 
 ### 方式二：从 Release 下载
 
-从 [Releases](https://github.com/Sywyar/PixivDownload/releases) 下载脚本文件，拖入 Tampermonkey 管理面板安装。
+从 [Releases](https://github.com/Sywyar/PixivDownloader/releases) 下载脚本文件，拖入 Tampermonkey 管理面板安装。
 
 Release 附件中的脚本：
 

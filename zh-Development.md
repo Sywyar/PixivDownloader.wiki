@@ -1,4 +1,4 @@
-# 开发指南
+﻿# 开发指南
 
 ## 环境准备
 
@@ -25,8 +25,8 @@
 ## 项目结构
 
 ```
-PixivDownload/
-├── src/main/java/top/sywyar/pixivdownload/
+PixivDownloader/
+├── src/main/java/top/sywyar/PixivDownloader/
 │   ├── author/          # 作者元数据持久化
 │   ├── cli/             # 启动参数校验与 CLI 管理命令（--setup / --change-password / --reset-password / --help）
 │   ├── collection/      # 收藏夹管理
@@ -66,15 +66,15 @@ PixivDownload/
 
 ## Fork 与分支
 
-1. **Fork 仓库**：访问 [GitHub 仓库](https://github.com/Sywyar/PixivDownload)，点击 Fork
+1. **Fork 仓库**：访问 [GitHub 仓库](https://github.com/Sywyar/PixivDownloader)，点击 Fork
 2. **克隆 Fork**：
    ```bash
-   git clone https://github.com/YOUR_USERNAME/PixivDownload.git
-   cd PixivDownload
+   git clone https://github.com/YOUR_USERNAME/PixivDownloader.git
+   cd PixivDownloader
    ```
 3. **添加上游仓库**：
    ```bash
-   git remote add upstream https://github.com/Sywyar/PixivDownload.git
+   git remote add upstream https://github.com/Sywyar/PixivDownloader.git
    git fetch upstream
    ```
 4. **创建功能分支**：

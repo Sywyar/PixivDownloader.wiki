@@ -1,4 +1,4 @@
-# 使用指南
+﻿# 使用指南
 
 ## 启动参数
 
@@ -65,7 +65,7 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --reset-password
 ```
 
 > [!WARNING]
-> CLI 命令需要排他写入 `setup_config.json`，**必须先停止正在运行的 PixivDownload 实例**。检测到已有运行实例时命令会以退出码 75 终止并提示。
+> CLI 命令需要排他写入 `setup_config.json`，**必须先停止正在运行的 PixivDownloader 实例**。检测到已有运行实例时命令会以退出码 75 终止并提示。
 
 > [!IMPORTANT]
 > 无头 / `--no-gui` 模式下，若尚未完成首次初始化，常规启动会被中止并提示用 `--setup`（避免起一个本机外无法访问、也没有任何配置入口的实例）。GUI 模式不受影响——可直接在 GUI「首页」引导内完成初始化。

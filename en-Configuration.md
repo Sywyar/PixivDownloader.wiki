@@ -1,6 +1,6 @@
-# Configuration Reference
+﻿# Configuration Reference
 
-`config.yaml` is the main runtime configuration file for PixivDownload, located in the `config/` directory. Generated automatically on first launch; new options from later versions are automatically appended.
+`config.yaml` is the main runtime configuration file for PixivDownloader, located in the `config/` directory. Generated automatically on first launch; new options from later versions are automatically appended.
 
 > [!NOTE]
 > You can edit visually via the GUI "Configuration" tab, or edit `config.yaml` directly. Most changes require a **service restart** to take effect — see individual option descriptions.
@@ -254,7 +254,7 @@ update.enabled: true
 Enable online update check. **Hot-reload supported**.
 
 ```yaml
-update.manifest-url: https://github.com/Sywyar/PixivDownload/releases/latest/download/update.json
+update.manifest-url: https://github.com/Sywyar/PixivDownloader/releases/latest/download/update.json
 ```
 Update manifest URL for checking new versions. **Hot-reload supported**.
 
@@ -264,7 +264,7 @@ update.auto-check: true
 Auto-check for updates after startup. **Hot-reload supported**.
 
 ```yaml
-update.nightly-manifest-url: https://github.com/Sywyar/PixivDownload/releases/download/nightly/update.json
+update.nightly-manifest-url: https://github.com/Sywyar/PixivDownloader/releases/download/nightly/update.json
 ```
 Nightly build update manifest URL. **Hot-reload supported**.
 
@@ -309,7 +309,7 @@ The following settings can be changed via GUI and take effect **without restart*
 
 ```yaml
 # ========================================================
-# PixivDownload Runtime Configuration
+# PixivDownloader Runtime Configuration
 # Most changes require a service restart to take effect
 # ========================================================
 
@@ -369,8 +369,8 @@ app.language:
 
 # --- Online Updates ---
 update.enabled: true
-update.manifest-url: https://github.com/Sywyar/PixivDownload/releases/latest/download/update.json
+update.manifest-url: https://github.com/Sywyar/PixivDownloader/releases/latest/download/update.json
 update.auto-check: true
-update.nightly-manifest-url: https://github.com/Sywyar/PixivDownload/releases/download/nightly/update.json
+update.nightly-manifest-url: https://github.com/Sywyar/PixivDownloader/releases/download/nightly/update.json
 update.check-nightly: false
 ```

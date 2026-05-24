@@ -1,6 +1,6 @@
-# 配置参考
+﻿# 配置参考
 
-`config.yaml` 是 PixivDownload 的主要运行时配置文件，位于 `config/` 目录下。首次启动时自动生成，后续版本新增配置项会自动追加。
+`config.yaml` 是 PixivDownloader 的主要运行时配置文件，位于 `config/` 目录下。首次启动时自动生成，后续版本新增配置项会自动追加。
 
 > [!NOTE]
 > 可通过 GUI 的「配置」标签页可视化编辑，或直接编辑 `config.yaml` 文件。大部分配置修改后需**重启服务**生效，具体见各配置项的说明。
@@ -254,7 +254,7 @@ update.enabled: true
 是否启用在线更新检查。**支持热重载**。
 
 ```yaml
-update.manifest-url: https://github.com/Sywyar/PixivDownload/releases/latest/download/update.json
+update.manifest-url: https://github.com/Sywyar/PixivDownloader/releases/latest/download/update.json
 ```
 更新清单 URL，用于检查新版本。**支持热重载**。
 
@@ -264,7 +264,7 @@ update.auto-check: true
 启动后是否自动检查更新。**支持热重载**。
 
 ```yaml
-update.nightly-manifest-url: https://github.com/Sywyar/PixivDownload/releases/download/nightly/update.json
+update.nightly-manifest-url: https://github.com/Sywyar/PixivDownloader/releases/download/nightly/update.json
 ```
 每日构建版（nightly）更新清单 URL。**支持热重载**。
 
@@ -309,7 +309,7 @@ update.check-nightly: false
 
 ```yaml
 # ========================================================
-# PixivDownload 运行时配置
+# PixivDownloader 运行时配置
 # 修改后需重启服务才能生效
 # ========================================================
 
@@ -369,8 +369,8 @@ app.language:
 
 # --- 在线更新 ---
 update.enabled: true
-update.manifest-url: https://github.com/Sywyar/PixivDownload/releases/latest/download/update.json
+update.manifest-url: https://github.com/Sywyar/PixivDownloader/releases/latest/download/update.json
 update.auto-check: true
-update.nightly-manifest-url: https://github.com/Sywyar/PixivDownload/releases/download/nightly/update.json
+update.nightly-manifest-url: https://github.com/Sywyar/PixivDownloader/releases/download/nightly/update.json
 update.check-nightly: false
 ```

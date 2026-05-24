@@ -1,8 +1,8 @@
-# PixivDownload Wiki
+﻿# PixivDownloader Wiki
 
-PixivDownload is a **local batch download tool for Pixiv artwork**, built on Spring Boot 3.5.7 / Java 17, supporting three interaction modes: desktop GUI (Swing + FlatLaf), web interface, and Tampermonkey userscripts.
+PixivDownloader is a **local batch download tool for Pixiv artwork**, built on Spring Boot 3.5.7 / Java 17, supporting three interaction modes: desktop GUI (Swing + FlatLaf), web interface, and Tampermonkey userscripts.
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://github.com/Sywyar/PixivDownload/blob/master/LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://github.com/Sywyar/PixivDownloader/blob/master/LICENSE)
 
 > [!NOTE]
 > Throughout this documentation, "artwork" includes illustrations, manga, animations (Ugoira), and novels.
@@ -33,7 +33,7 @@ PixivDownload is a **local batch download tool for Pixiv artwork**, built on Spr
 
 ### Step 1: Download
 
-Download the latest version from [Releases](https://github.com/Sywyar/PixivDownload/releases):
+Download the latest version from [Releases](https://github.com/Sywyar/PixivDownloader/releases):
 
 | Type | Description |
 |------|-------------|
@@ -101,7 +101,7 @@ Visit `http://localhost:6999/pixiv-batch.html` to begin batch downloading.
 | Item | Details |
 |------|---------|
 | **Author** | [Sywyar](https://github.com/Sywyar) |
-| **License** | [GNU AGPL v3](https://github.com/Sywyar/PixivDownload/blob/master/LICENSE) |
+| **License** | [GNU AGPL v3](https://github.com/Sywyar/PixivDownloader/blob/master/LICENSE) |
 | **Language** | 中文 / English |
 | **Java Version** | 17 |
 | **Framework** | Spring Boot 3.5.7 |

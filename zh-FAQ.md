@@ -1,4 +1,4 @@
-# 常见问题 (FAQ)
+﻿# 常见问题 (FAQ)
 
 ## 安装与启动
 
@@ -54,7 +54,7 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup \
 
 ### Q: 管理员忘记密码了怎么办？
 
-**A**: 先停止正在运行的 PixivDownload，然后用 CLI 重置密码（不需要原密码）：
+**A**: 先停止正在运行的 PixivDownloader，然后用 CLI 重置密码（不需要原密码）：
 
 ```bash
 java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --reset-password
@@ -189,7 +189,7 @@ multi-mode.quota.limit-image: 10  # 超过10张图片的作品按比例消耗配
 **A**:
 1. 检查网络连接
 2. 检查代理配置（更新下载复用代理配置）
-3. 可手动从 [Releases](https://github.com/Sywyar/PixivDownload/releases) 下载安装包覆盖安装
+3. 可手动从 [Releases](https://github.com/Sywyar/PixivDownloader/releases) 下载安装包覆盖安装
 
 ### Q: GUI 错误弹窗显示乱码
 
@@ -305,9 +305,9 @@ server.ssl.certificate-private-key: /path/to/key.pem
 
 ### Q: 项目如何提供反馈和报告问题？
 
-**A**: 在 [GitHub Issues](https://github.com/Sywyar/PixivDownload/issues) 提交 issue，请包含：
+**A**: 在 [GitHub Issues](https://github.com/Sywyar/PixivDownloader/issues) 提交 issue，请包含：
 - 操作系统和版本
-- PixivDownload 版本（GUI「关于」页查看）
+- PixivDownloader 版本（GUI「关于」页查看）
 - 问题描述和复现步骤
 - 相关日志（`log/latest.log`）
 - 截图（如有）

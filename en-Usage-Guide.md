@@ -1,4 +1,4 @@
-# Usage Guide
+﻿# Usage Guide
 
 ## Launch Parameters
 
@@ -65,7 +65,7 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --reset-password
 ```
 
 > [!WARNING]
-> CLI commands need exclusive write access to `setup_config.json`. **Stop the running PixivDownload instance first.** Detected concurrent instances cause the command to abort with exit code 75.
+> CLI commands need exclusive write access to `setup_config.json`. **Stop the running PixivDownloader instance first.** Detected concurrent instances cause the command to abort with exit code 75.
 
 > [!IMPORTANT]
 > In headless / `--no-gui` mode, normal startup is blocked when first-time setup is not complete; the launcher prints the `--setup` hint and exits (to avoid spinning up an instance no external client can configure). GUI mode is unaffected — finish initialization directly in the GUI "Home" wizard.

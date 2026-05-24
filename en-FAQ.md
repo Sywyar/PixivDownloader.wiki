@@ -1,4 +1,4 @@
-# Frequently Asked Questions (FAQ)
+﻿# Frequently Asked Questions (FAQ)
 
 ## Installation & Startup
 
@@ -54,7 +54,7 @@ Then start the service normally with `--no-gui`. See [Usage Guide → CLI Admin 
 
 ### Q: The admin forgot the password. What now?
 
-**A**: Stop the running PixivDownload, then reset the password via CLI (the previous password is not required):
+**A**: Stop the running PixivDownloader, then reset the password via CLI (the previous password is not required):
 
 ```bash
 java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --reset-password
@@ -189,7 +189,7 @@ multi-mode.quota.limit-image: 10  # Artworks with >10 images consume proportiona
 **A**:
 1. Check network connection
 2. Check proxy configuration (updates reuse proxy settings)
-3. Manually download the installer from [Releases](https://github.com/Sywyar/PixivDownload/releases) and overwrite-install
+3. Manually download the installer from [Releases](https://github.com/Sywyar/PixivDownloader/releases) and overwrite-install
 
 ### Q: GUI error dialog shows garbled text
 
@@ -305,9 +305,9 @@ PEM format is recommended. PEM takes priority when both PEM and JKS are configur
 
 ### Q: How to provide feedback or report issues?
 
-**A**: Submit an issue on [GitHub Issues](https://github.com/Sywyar/PixivDownload/issues). Please include:
+**A**: Submit an issue on [GitHub Issues](https://github.com/Sywyar/PixivDownloader/issues). Please include:
 - OS and version
-- PixivDownload version (check GUI "About" page)
+- PixivDownloader version (check GUI "About" page)
 - Issue description and reproduction steps
 - Relevant logs (`log/latest.log`)
 - Screenshots (if applicable)

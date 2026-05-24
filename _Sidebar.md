@@ -1,4 +1,4 @@
-# PixivDownload Wiki
+﻿# PixivDownloader Wiki
 
 ## English
 - [🏠 Home](en-Home)
@@ -17,7 +17,7 @@
 - [🛠️ 开发指南](zh-Development)
 
 ## Links
-- [GitHub Repository](https://github.com/Sywyar/PixivDownload)
-- [Releases](https://github.com/Sywyar/PixivDownload/releases)
-- [Issues](https://github.com/Sywyar/PixivDownload/issues)
-- [Changelog](https://github.com/Sywyar/PixivDownload/blob/master/CHANGELOG.md)
+- [GitHub Repository](https://github.com/Sywyar/PixivDownloader)
+- [Releases](https://github.com/Sywyar/PixivDownloader/releases)
+- [Issues](https://github.com/Sywyar/PixivDownloader/issues)
+- [Changelog](https://github.com/Sywyar/PixivDownloader/blob/master/CHANGELOG.md)
