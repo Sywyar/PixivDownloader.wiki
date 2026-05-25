@@ -290,6 +290,26 @@ Supports English/Chinese and dark mode, with the same sidebar as the gallery.
 
 ---
 
+## Suspected Duplicates
+
+Visit `http://localhost:6999/pixiv-duplicates.html` (also reachable from the "Duplicates" sidebar entry). **Admin-only** (login required in both `solo` and `multi` modes; not visible to regular or invited guests).
+
+Beyond exact dedup by artwork ID, this uses **perceptual hashing (dHash)** to spot substantially duplicate downloaded images—similar-looking images are grouped together even if their filenames, dimensions, or compression differ.
+
+- **dHash / aHash threshold**: smaller Hamming distance is stricter; dHash defaults to 10, aHash (secondary confirmation) to 12, both adjustable via slider/input (0–32).
+- **Scope switch**:
+  - **Cross-artwork** (default): only shows duplicates spread across different artworks (the common "downloaded the same image under different posts" case).
+  - **All**: additionally includes similar pages within the same artwork.
+- **Scan now**: computes missing hashes for downloaded artworks and shows progress; hashes are also computed automatically in the background after each download, so manual scans are usually unnecessary.
+- **Regroup**: recomputes grouping with the current threshold/scope.
+- Each group shows thumbnails in a row; click one to open the artwork page and handle it manually.
+
+> Hash computation is best-effort: it never affects download results, and corrupt/undecodable images are skipped. This feature only **identifies and displays** duplicates—it does **not** delete files.
+
+Supports English/Chinese and dark mode, with the same sidebar as the gallery.
+
+---
+
 ## Novel Gallery
 
 Visit `http://localhost:6999/pixiv-novel-gallery.html`.
