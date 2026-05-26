@@ -207,6 +207,17 @@ Paste manga series or novel series links to batch download the entire series:
 - Add current page / auto-fill all pages to queue
 - Novel series support compiled export (EPUB recommended)
 
+### 🧮 Extra Filters (shared by all modes)
+
+The "Extra filters" card is shown in all four modes — **Single-work import / User / Search / Series** — and is available to every user:
+
+- **Content rating**: All / All ages / R18+(R-18 + R-18G) / R-18 / R-18G. The old "Only download R18 works" toggle from download settings and the content radio at the top of Search mode are now merged here; in Search mode it also decides which content tier is requested from Pixiv.
+- **AI works**: All / Exclude AI / AI only
+- **Tags**: exact match / fuzzy match (comma-separated, all must match)
+- **Range filters** for bookmark count / page count (illustrations) / word count (novels) / work type
+
+In Search / User / Series modes the extra filters **live-filter the current preview page**; and **in every mode, the actual download applies these conditions per-work**, skipping non-matching works and showing the specific skip reason in the download queue (e.g. "content rating mismatch", "tags do not match", "bookmark count mismatch"). A single-work import queue can mix illustrations and novels, so the card shows all fields and applies the matching filter per work according to its actual type at download time.
+
 ### ⏰ Scheduled Tasks (admin only)
 
 Once logged in as admin, an "⏰ Scheduled" tab appears on the batch page. The backend automatically discovers and downloads new works (illustrations/manga/ugoira and novels) on a fixed interval or cron schedule, with no browser required.
@@ -216,7 +227,7 @@ Once logged in as admin, an "⏰ Scheduled" tab appears on the batch page. The b
 A scheduled task is **not created from a separate form** — it snapshots your current download configuration:
 
 1. Switch to **User / Search / Series** mode and configure the source (artist ID / keyword / series link) and download settings (filename template, bookmark-after-download, collection, novel format & compilation, etc.) just like a normal download.
-2. Configure the "**extra filters**": AI works, exact/fuzzy tags, bookmark count, page count (illustrations), word count (novels), work type. This filter card is now **shared across User / Search / Series modes** (in Search mode it also live-filters the current page of results).
+2. Configure the "**extra filters**" (content rating, AI works, exact/fuzzy tags, bookmark count, page/word count, work type — see "Extra Filters" above). When an admin saves a scheduled task, this filter set is snapshotted and applied per-work in the background.
 3. In the "**⏰ Save as scheduled task**" card at the bottom of the page, enter a task name, pick a trigger (fixed interval minutes / cron expression), and click "Create task".
 4. What gets saved is exactly the settings a manual download would use — what you see is what runs; the background run applies the filters above per-work.
 
