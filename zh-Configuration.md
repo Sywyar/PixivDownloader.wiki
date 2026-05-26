@@ -297,6 +297,30 @@ update.check-nightly: false
 ```
 是否检查每日构建版更新。正式版默认 `false`，每日构建版默认 `true`；未配置时按当前运行版本自动决定。**支持热重载**。
 
+### 计划任务（管理员）
+
+```yaml
+schedule.enabled: true
+```
+是否启用计划任务调度。关闭后调度检查直接跳过，所有计划任务都不运行（已创建的任务保留，不删除）。**支持热重载**。
+
+```yaml
+schedule.tick-interval-ms: 60000
+```
+调度检查到期任务的间隔（毫秒），默认 60000（60 秒）。由启动时的定时器解析，**修改后需重启**才生效（不支持热重载）。
+
+```yaml
+schedule.max-tasks: 100
+```
+单库最多可创建的计划任务数，防滥用。默认 100。**支持热重载**。
+
+```yaml
+schedule.fetch-delay-ms: 1000
+```
+计划任务抓取相邻作品之间的礼貌延迟（毫秒），避免被 Pixiv 限流。默认 1000，设为 `0` 则不延迟。**支持热重载**。
+
+> 计划任务的使用说明（创建、来源类型、Cookie 授权等）见[使用指南](zh-Usage-Guide#-计划任务仅管理员)。
+
 ---
 
 ## 配置热重载说明
@@ -338,6 +362,10 @@ update.check-nightly: false
 | `ssl.*` | ❌ 需重启 |
 | `app.language` | ✅ |
 | `update.*` | ✅ |
+| `schedule.enabled` | ✅ |
+| `schedule.max-tasks` | ✅ |
+| `schedule.fetch-delay-ms` | ✅ |
+| `schedule.tick-interval-ms` | ❌ 需重启 |
 | `server.port` | ❌ 需重启 |
 | `download.root-folder` | ❌ 需重启 |
 
@@ -425,4 +453,10 @@ update.manifest-url: https://github.com/Sywyar/PixivDownloader/releases/latest/d
 update.auto-check: true
 update.nightly-manifest-url: https://github.com/Sywyar/PixivDownloader/releases/download/nightly/update.json
 update.check-nightly: false
+
+# 计划任务（管理员）
+schedule.enabled: true
+schedule.tick-interval-ms: 60000
+schedule.max-tasks: 100
+schedule.fetch-delay-ms: 1000
 ```

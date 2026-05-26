@@ -297,6 +297,30 @@ update.check-nightly: false
 ```
 Check for nightly build updates. Default `false` for stable releases, `true` for nightly builds; auto-detected from the current version if left unset. **Hot-reload supported**.
 
+### Scheduled tasks (admin)
+
+```yaml
+schedule.enabled: true
+```
+Whether to enable scheduled-task dispatch. When off, the scheduler check is skipped and no scheduled task runs (created tasks are kept, not deleted). **Hot-reload supported**.
+
+```yaml
+schedule.tick-interval-ms: 60000
+```
+Interval (ms) for checking due tasks, default 60000 (60s). Resolved by the startup timer, so changing it **requires a restart** (not hot-reloadable).
+
+```yaml
+schedule.max-tasks: 100
+```
+Maximum number of scheduled tasks per database, to prevent abuse. Default 100. **Hot-reload supported**.
+
+```yaml
+schedule.fetch-delay-ms: 1000
+```
+Politeness delay (ms) between fetching adjacent artworks in a scheduled task, to avoid Pixiv rate limiting. Default 1000; set `0` to disable. **Hot-reload supported**.
+
+> For how to use scheduled tasks (creation, source types, cookie authorization, etc.), see the [Usage Guide](en-Usage-Guide#-scheduled-tasks-admin-only).
+
 ---
 
 ## Hot Reload Reference
@@ -338,6 +362,10 @@ The following settings can be changed via GUI and take effect **without restart*
 | `ssl.*` | ❌ Requires restart |
 | `app.language` | ✅ |
 | `update.*` | ✅ |
+| `schedule.enabled` | ✅ |
+| `schedule.max-tasks` | ✅ |
+| `schedule.fetch-delay-ms` | ✅ |
+| `schedule.tick-interval-ms` | ❌ Requires restart |
 | `server.port` | ❌ Requires restart |
 | `download.root-folder` | ❌ Requires restart |
 
@@ -425,4 +453,10 @@ update.manifest-url: https://github.com/Sywyar/PixivDownloader/releases/latest/d
 update.auto-check: true
 update.nightly-manifest-url: https://github.com/Sywyar/PixivDownloader/releases/download/nightly/update.json
 update.check-nightly: false
+
+# --- Scheduled tasks (admin) ---
+schedule.enabled: true
+schedule.tick-interval-ms: 60000
+schedule.max-tasks: 100
+schedule.fetch-delay-ms: 1000
 ```

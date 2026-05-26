@@ -17,6 +17,7 @@ PixivDownloader is a **local batch download tool for Pixiv artwork**, built on S
 | 👤 **User Mode** | Download all artwork from a Pixiv user by entering their user ID |
 | 🔍 **Search Mode** | Built-in search proxy with keyword search and thumbnail preview before adding to queue |
 | 📚 **Series Download** | Paste series links or links from within a series to batch download entire manga/novel series |
+| ⏰ **Scheduled Tasks** | Admins can have the backend auto-discover and download new works on a fixed interval or cron schedule (artist/search/series, illustrations & novels) |
 | 📖 **Novel Download** | Support TXT/HTML/EPUB novel downloads with series compilation (multi-level EPUB TOC) |
 | 🎬 **Animation Conversion** | Automatic Ugoira to WebP conversion via ffmpeg |
 | 🖼️ **Artwork Gallery** | Powerful local gallery with search, filtering, sorting, and collection management |

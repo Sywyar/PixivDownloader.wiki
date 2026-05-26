@@ -207,6 +207,38 @@ Paste manga series or novel series links to batch download the entire series:
 - Add current page / auto-fill all pages to queue
 - Novel series support compiled export (EPUB recommended)
 
+### ⏰ Scheduled Tasks (admin only)
+
+Once logged in as admin, an "⏰ Scheduled" tab appears on the batch page. The backend automatically discovers and downloads new works (illustrations/manga/ugoira and novels) on a fixed interval or cron schedule, with no browser required.
+
+#### Creating: "Save as scheduled task" from a working mode
+
+A scheduled task is **not created from a separate form** — it snapshots your current download configuration:
+
+1. Switch to **User / Search / Series** mode and configure the source (artist ID / keyword / series link), download settings (filename template, bookmark-after-download, collection, novel format & compilation, etc.) and "extra filters" just like a normal download.
+2. In the "**⏰ Save as scheduled task**" card at the bottom of the page, enter a task name, pick a trigger (fixed interval minutes / cron expression), and click "Create task".
+3. What gets saved is exactly the settings a manual download would use — what you see is what runs; there is no separate parameter set.
+
+> Series mode requires "Parse & preview" first to obtain series info before saving. Single-work import mode has no matching source type, so the card is hidden there.
+
+#### Discovery scope per source type (each round)
+
+- **Artist new works (User mode)**: fetches **all** of the artist's works, skipping already-downloaded ones. The first round roughly downloads all matching undownloaded works; later rounds only pick up newly published ones.
+- **Saved search (Search mode)**: fetches the **latest N pages** of results (page count taken from the batch-fetch end-page setting, default 3).
+- **Series (Series mode)**: lists **all members of the entire series**; newly added chapters are picked up automatically in the next round.
+
+In all cases each round is "discover → skip already-downloaded → filter per work → download". **"Skip already-downloaded" is always on**; client-side pacing (per-work interval / concurrency) is not part of a schedule — the backend runs serially with a server-side politeness delay.
+
+#### Trigger and running
+
+- **Trigger**: fixed interval (minutes) or a cron expression (e.g. `0 0 3 * * *` for 03:00 daily).
+- A single global timer (default every 60s) checks for due tasks and runs them serially; the interval is measured from the last run's completion.
+- In the **management tab**, each task can be: run once, authorize cookie, enable/disable, edit, delete.
+- **Cookie authorization**: clicking "Authorize cookie" snapshots the current cookie from the top Cookie card (must contain `PHPSESSID`) and binds it to that task, so it fetches R18 / restricted works as the admin. Without authorization the task runs in "restricted mode" fetching only anonymously visible content. The cookie is used server-side only, never echoed back, and is cleared when the task is deleted.
+- **Login expiry**: when the cookie expires, the task is marked "login expired" and stops the current round, waiting for you to re-authorize instead of running empty.
+
+Scheduled tasks run as the admin and are not subject to guest rate limits / quotas. Related settings (toggle, tick interval, max tasks, fetch delay) can be adjusted under GUI "Config → Scheduled tasks" or via `schedule.*` in `config.yaml` (changing the tick interval requires a restart).
+
 ---
 
 ## Download Monitor
