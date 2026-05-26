@@ -225,14 +225,17 @@ A scheduled task is **not created from a separate form** — it snapshots your c
 #### Discovery scope per source type (each round)
 
 - **Artist new works (User mode)**: fetches **all** of the artist's works, skipping already-downloaded ones. The first round roughly downloads all matching undownloaded works; later rounds only pick up newly published ones.
-- **Saved search (Search mode)**: fetches the **latest N pages** of results (both the search submode and batch-fetch submode save the same task; page count is taken from the batch-fetch end-page setting, default 3).
+- **Saved search (Search mode)**: fetches the **latest N pages** of results, where the page count depends on the search submode selected when saving:
+    - **🔍 Search submode**: takes only the first page.
+    - **📦 Batch-fetch submode**: takes the number of pages from the "End page" field (default 3).
+    - Admins can also set the end page to **-1**, meaning "keep paging and downloading until an already-downloaded historical work is hit" (search is newest-first, so the first already-downloaded hit means the rest are old → stop the round; capped at 200 pages for safety).
 - **Series (Series mode)**: lists **all members of the entire series**; newly added chapters are picked up automatically in the next round.
 
 In all cases each round is "discover → skip already-downloaded → filter per work → download". **"Skip already-downloaded" is always on**; client-side pacing (per-work interval / concurrency) is not part of a schedule — the backend runs serially with a server-side politeness delay.
 
 #### Trigger and running
 
-- **Trigger**: fixed interval (minutes) or a cron expression (e.g. `0 0 3 * * *` for 03:00 daily).
+- **Trigger**: fixed interval (minutes) or a cron expression. Cron uses Spring's **6-field format** "second minute hour day month weekday" (note the leading seconds field — one more than the common 5-field Unix cron), e.g. `0 0 3 * * *` = 03:00:00 daily, `0 0 */6 * * *` = every 6 hours, `0 30 8 * * 1` = 08:30:00 every Monday.
 - A single global timer (default every 60s) checks for due tasks and runs them serially; the interval is measured from the last run's completion.
 - In the **management tab**, each task can be: run once, authorize cookie, enable/disable, edit, delete.
 - **Cookie authorization**: clicking "Authorize cookie" snapshots the current cookie from the top Cookie card (must contain `PHPSESSID`) and binds it to that task, so it fetches R18 / restricted works as the admin. Without authorization the task runs in "restricted mode" fetching only anonymously visible content. The cookie is used server-side only, never echoed back, and is cleared when the task is deleted.
