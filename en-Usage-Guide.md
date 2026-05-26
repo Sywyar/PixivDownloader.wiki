@@ -215,16 +215,17 @@ Once logged in as admin, an "⏰ Scheduled" tab appears on the batch page. The b
 
 A scheduled task is **not created from a separate form** — it snapshots your current download configuration:
 
-1. Switch to **User / Search / Series** mode and configure the source (artist ID / keyword / series link), download settings (filename template, bookmark-after-download, collection, novel format & compilation, etc.) and "extra filters" just like a normal download.
-2. In the "**⏰ Save as scheduled task**" card at the bottom of the page, enter a task name, pick a trigger (fixed interval minutes / cron expression), and click "Create task".
-3. What gets saved is exactly the settings a manual download would use — what you see is what runs; there is no separate parameter set.
+1. Switch to **User / Search / Series** mode and configure the source (artist ID / keyword / series link) and download settings (filename template, bookmark-after-download, collection, novel format & compilation, etc.) just like a normal download.
+2. Configure the "**extra filters**": AI works, exact/fuzzy tags, bookmark count, page count (illustrations), word count (novels), work type. This filter card is now **shared across User / Search / Series modes** (in Search mode it also live-filters the current page of results).
+3. In the "**⏰ Save as scheduled task**" card at the bottom of the page, enter a task name, pick a trigger (fixed interval minutes / cron expression), and click "Create task".
+4. What gets saved is exactly the settings a manual download would use — what you see is what runs; the background run applies the filters above per-work.
 
-> Series mode requires "Parse & preview" first to obtain series info before saving. Single-work import mode has no matching source type, so the card is hidden there.
+> Series mode requires "Parse & preview" first to obtain series info before saving (editing an existing series task auto-fills the link and re-previews it). Single-work import mode has no matching source type, so the card is hidden there.
 
 #### Discovery scope per source type (each round)
 
 - **Artist new works (User mode)**: fetches **all** of the artist's works, skipping already-downloaded ones. The first round roughly downloads all matching undownloaded works; later rounds only pick up newly published ones.
-- **Saved search (Search mode)**: fetches the **latest N pages** of results (page count taken from the batch-fetch end-page setting, default 3).
+- **Saved search (Search mode)**: fetches the **latest N pages** of results (both the search submode and batch-fetch submode save the same task; page count is taken from the batch-fetch end-page setting, default 3).
 - **Series (Series mode)**: lists **all members of the entire series**; newly added chapters are picked up automatically in the next round.
 
 In all cases each round is "discover → skip already-downloaded → filter per work → download". **"Skip already-downloaded" is always on**; client-side pacing (per-work interval / concurrency) is not part of a schedule — the backend runs serially with a server-side politeness delay.
