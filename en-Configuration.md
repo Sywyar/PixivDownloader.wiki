@@ -321,6 +321,44 @@ Politeness delay (ms) between fetching adjacent artworks in a scheduled task, to
 
 > For how to use scheduled tasks (creation, source types, cookie authorization, etc.), see the [Usage Guide](en-Usage-Guide#-scheduled-tasks-admin-only).
 
+### Mail / SMTP
+
+> Configure an SMTP mailbox so PixivDownloader can deliver operational notifications (e.g. when scheduled tasks hit a Pixiv overuse warning or the login cookie expires). All fields can be edited directly in the **GUI Settings page → Mail / SMTP**; after configuring you can click "Send test email" to receive a "Mail configuration successful" message and verify the setup. **Passwords / authorization codes never appear in logs or email bodies.** All `mail.*` keys are **hot-reloadable**.
+
+```yaml
+mail.enabled: false
+```
+Master switch for outgoing mail; when off, every send is skipped. Off by default.
+
+```yaml
+mail.host: smtp.example.com
+mail.port: 587
+mail.security: starttls
+```
+SMTP host / port / encryption. `mail.security` accepts `none` / `ssl` / `starttls` (default `starttls`; `ssl` is SMTPS, usually 465; `starttls` usually 587). The GUI provides a "Provider preset" dropdown with one-click defaults for 163 / QQ / Gmail / Outlook / iCloud / NetEase business / Tencent business / Aliyun business / Microsoft 365 / Google Workspace and other mainstream providers.
+
+```yaml
+mail.username: you@example.com
+mail.password:
+```
+SMTP username (usually the full email address) and an **authorization code / app-specific password**. **Note**: most Chinese personal mailboxes (163 / 126 / QQ / NetEase business mail) reject the regular login password — generate an "Authorization Code" on the provider's web settings and use it as the SMTP password. Gmail / Outlook.com / iCloud / Yahoo require two-factor auth followed by an "App Password". Microsoft 365 / Google Workspace business tenants currently enforce OAuth, which **this release does not support yet** — ask your admin to enable SMTP AUTH explicitly or use a different mailbox.
+
+```yaml
+mail.from:
+mail.to: admin@example.com,ops@example.com
+```
+Sender address (falls back to `mail.username` when empty) and recipient address (multiple addresses comma-separated).
+
+```yaml
+mail.socks-proxy:
+```
+Optional SOCKS proxy in `host:port` form (e.g. `127.0.0.1:1080`). **The existing `proxy.*` HTTP proxy does not carry SMTP**, so this is configured independently. Leave empty for a direct connection.
+
+```yaml
+mail.subject-prefix: "[PixivDownloader]"
+```
+Subject prefix prepended to template titles for client-side filtering.
+
 ---
 
 ## Hot Reload Reference
@@ -366,6 +404,7 @@ The following settings can be changed via GUI and take effect **without restart*
 | `schedule.max-tasks` | ✅ |
 | `schedule.fetch-delay-ms` | ✅ |
 | `schedule.tick-interval-ms` | ❌ Requires restart |
+| `mail.*` | ✅ |
 | `server.port` | ❌ Requires restart |
 | `download.root-folder` | ❌ Requires restart |
 
@@ -459,4 +498,16 @@ schedule.enabled: true
 schedule.tick-interval-ms: 60000
 schedule.max-tasks: 100
 schedule.fetch-delay-ms: 1000
+
+# --- Mail / SMTP (scheduled task notifications) ---
+mail.enabled: false
+mail.host:
+mail.port: 587
+mail.security: starttls
+mail.username:
+mail.password:
+mail.from:
+mail.to:
+mail.socks-proxy:
+mail.subject-prefix: "[PixivDownloader]"
 ```

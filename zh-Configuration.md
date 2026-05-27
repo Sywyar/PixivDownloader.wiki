@@ -321,6 +321,44 @@ schedule.fetch-delay-ms: 1000
 
 > 计划任务的使用说明（创建、来源类型、Cookie 授权等）见[使用指南](zh-Usage-Guide#-计划任务仅管理员)。
 
+### 邮件 / SMTP
+
+> 这里配置一个 SMTP 邮箱用于接收来自 PixivDownloader 的运营通知（如计划任务遇到过度访问警告 / 登录态失效时的提醒）。所有字段都可在 **GUI 配置页 → 邮件 / SMTP** 直接编辑，配好之后可点击"发送测试邮件"按钮发送一封"邮件配置成功"邮件验证设置。**密码 / 授权码绝不会出现在日志或邮件正文中。** 修改后**支持热重载**。
+
+```yaml
+mail.enabled: false
+```
+邮件发送总开关；关闭时所有发信都跳过。默认关闭。
+
+```yaml
+mail.host: smtp.example.com
+mail.port: 587
+mail.security: starttls
+```
+SMTP 主机 / 端口 / 加密方式。`mail.security` 可选 `none` / `ssl` / `starttls`（默认 `starttls`；`ssl` 即 SMTPS，常用 465；`starttls` 常用 587）。GUI 中提供"服务商预设"下拉，可一键填入 163 / QQ / Gmail / Outlook / iCloud / 网易企业 / 腾讯企业 / 阿里云企业 / Microsoft 365 / Google Workspace 等主流邮箱的标准值。
+
+```yaml
+mail.username: you@example.com
+mail.password:
+```
+SMTP 用户名（通常是完整邮箱地址）和**授权码 / 应用专用密码**。**注意**：国内主流邮箱（163 / 126 / QQ / 网易企业邮箱等）通常拒绝登录密码，需要在邮箱网页"账号设置"中申请"客户端授权码"作为 SMTP 密码；Gmail / Outlook.com / iCloud / Yahoo 需要在帐号开启两步验证后生成"应用专用密码"。Microsoft 365 / Google Workspace 企业邮箱目前强制 OAuth，**本程序当前版本不支持 OAuth**，请管理员显式开启 SMTP AUTH 或使用其它邮箱。
+
+```yaml
+mail.from:
+mail.to: admin@example.com,ops@example.com
+```
+发件人地址（留空时回退用 `mail.username`），收件人地址（支持逗号分隔多个）。
+
+```yaml
+mail.socks-proxy:
+```
+可选 SOCKS 代理，格式 `host:port`（如 `127.0.0.1:1080`）。**既有的 `proxy.*` HTTP 代理不承载 SMTP**，故此处独立配置；为空表示直连。
+
+```yaml
+mail.subject-prefix: "[PixivDownloader]"
+```
+邮件主题前缀，便于客户端过滤；自动拼接在模板标题之前。
+
 ---
 
 ## 配置热重载说明
@@ -366,6 +404,7 @@ schedule.fetch-delay-ms: 1000
 | `schedule.max-tasks` | ✅ |
 | `schedule.fetch-delay-ms` | ✅ |
 | `schedule.tick-interval-ms` | ❌ 需重启 |
+| `mail.*` | ✅ |
 | `server.port` | ❌ 需重启 |
 | `download.root-folder` | ❌ 需重启 |
 
@@ -459,4 +498,16 @@ schedule.enabled: true
 schedule.tick-interval-ms: 60000
 schedule.max-tasks: 100
 schedule.fetch-delay-ms: 1000
+
+# 邮件 / SMTP（计划任务通知）
+mail.enabled: false
+mail.host:
+mail.port: 587
+mail.security: starttls
+mail.username:
+mail.password:
+mail.from:
+mail.to:
+mail.socks-proxy:
+mail.subject-prefix: "[PixivDownloader]"
 ```
