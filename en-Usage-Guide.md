@@ -1,4 +1,4 @@
-﻿# Usage Guide
+# Usage Guide
 
 ## Launch Parameters
 
@@ -231,16 +231,18 @@ A scheduled task is **not created from a separate form** — it snapshots your c
 3. In the "**⏰ Save as scheduled task**" card at the bottom of the page, enter a task name, pick a trigger (fixed interval minutes / cron expression), and click "Create task".
 4. What gets saved is exactly the settings a manual download would use — what you see is what runs; the background run applies the filters above per-work.
 
+> In **solo mode**, creating a scheduled task automatically authorizes it with the current Cookie from the top Cookie card (must contain `PHPSESSID`), so you don't need to click "Authorize Cookie" in the list afterward. If no usable Cookie is set at that time, the task is saved in "restricted mode" and can be authorized later from the management tab.
+
 > Series mode requires "Parse & preview" first to obtain series info before saving (editing an existing series task auto-fills the link and re-previews it). Single-work import mode has no matching source type, so the card is hidden there.
 
 #### Discovery scope per source type (each round)
 
-- **Artist new works (User mode)**: fetches **all** of the artist's works, skipping already-downloaded ones. The first round roughly downloads all matching undownloaded works; later rounds only pick up newly published ones.
+- **Artist new works (User mode)**: fetches the artist's works, skipping already-downloaded ones. The first round roughly downloads all matching undownloaded works; later rounds use **watermark-based incremental discovery** — each round only scans down to the newest work processed in the previous round and stops there, picking up just the works above it rather than rescanning the entire history every time.
 - **Saved search (Search mode)**: fetches the **latest N pages** of results, where the page count depends on the search submode selected when saving:
     - **🔍 Search submode**: takes only the first page.
     - **📦 Batch-fetch submode**: takes the number of pages from the "End page" field (default 3).
-    - Admins can also set the end page to **-1**, meaning "keep paging and downloading until an already-downloaded historical work is hit" (search is newest-first, so the first already-downloaded hit means the rest are old → stop the round; capped at 200 pages for safety).
-- **Series (Series mode)**: lists **all members of the entire series**; newly added chapters are picked up automatically in the next round.
+    - Admins can also set the end page to **-1**, meaning "keep paging through older results until catching up with history." The exact behavior depends on the sort order: **newest-first (date_d)** enables **watermark-based incremental discovery** — each round pages from newest toward older, stops once it reaches the newest work processed in the previous round, and picks up only the works above it; the watermark advances only after a round completes fully with no failed works, so even if a round is interrupted midway or an individual work fails, the next round re-fills the gap without missing works. **Non-newest sorts (e.g. popular_d)** have no reliable ordering anchor, so instead each round downloads page by page until it hits the first already-downloaded work and stops. Neither case sets a page cap any more (about 10 seconds is enforced before fetching the next page to avoid hammering Pixiv).
+- **Series (Series mode)**: lists **all members of the entire series**; newly added chapters are picked up automatically in the next round. (Series authors can freely reorder and insert chapters in the middle, so **no watermark is used here** — each round does a full discovery + skip-already-downloaded, which is the safest and never misses members.)
 
 In all cases each round is "discover → skip already-downloaded → filter per work → download". **"Skip already-downloaded" is always on**; client-side pacing (per-work interval / concurrency) is not part of a schedule — the backend runs serially with a server-side politeness delay.
 
@@ -248,7 +250,8 @@ In all cases each round is "discover → skip already-downloaded → filter per 
 
 - **Trigger**: fixed interval (minutes) or a cron expression. Cron uses Spring's **6-field format** "second minute hour day month weekday" (note the leading seconds field — one more than the common 5-field Unix cron), e.g. `0 0 3 * * *` = 03:00:00 daily, `0 0 */6 * * *` = every 6 hours, `0 30 8 * * 1` = 08:30:00 every Monday.
 - A single global timer (default every 60s) checks for due tasks and runs them serially; the interval is measured from the last run's completion.
-- In the **management tab**, each task can be: run once, authorize cookie, enable/disable, edit, delete.
+- In the **management tab**, each task can be: run once, authorize cookie, enable/disable, view task snapshot, edit, delete. `View task snapshot` opens a dialog showing the source, filter, and download settings captured when the task was saved; to change them, use the task action area's Edit button.
+- **Status light**: the top-right corner of each task card shows the live run status — gray (waiting for first run / disabled), green (running / succeeded, waiting for next run), yellow (multiple tasks due at once, queued serially), red (run failed with reason / cookie expired needing re-authorization / the previous run was forcibly interrupted before finishing and has been rescheduled to catch up). The list auto-refreshes periodically while the "Scheduled tasks" tab is open to reflect these transient states.
 - **Cookie authorization**: clicking "Authorize cookie" snapshots the current cookie from the top Cookie card (must contain `PHPSESSID`) and binds it to that task, so it fetches R18 / restricted works as the admin. Without authorization the task runs in "restricted mode" fetching only anonymously visible content. The cookie is used server-side only, never echoed back, and is cleared when the task is deleted.
 - **Login expiry**: when the cookie expires, the task is marked "login expired" and stops the current round, waiting for you to re-authorize instead of running empty.
 
