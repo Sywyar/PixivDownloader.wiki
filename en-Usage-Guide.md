@@ -82,9 +82,14 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --reset-password
 After GUI launch, stay on the "Home" tab and follow the wizard:
 1. **Service Status** — Confirm backend startup (real-time breathing indicator)
 2. **Initial Setup** — Set admin credentials directly in the GUI, choose Solo/Multi mode
-3. **Start Downloading** — Guide to open the browser download page
-4. **Browse Gallery** — Guide to gallery operations
-5. **Complete** — Summary and optional advanced notes (userscripts, ffmpeg, etc.)
+3. **Proxy Setup** — Configure the HTTP proxy used by all backend outbound traffic (can be disabled)
+4. **Start Downloading** — Guide to open the browser download page
+5. **Browse Gallery** — Guide to gallery operations
+6. **Advanced** — Optional notes on userscripts, ffmpeg, etc.
+7. **Done** — Wizard complete
+
+> [!TIP]
+> The wizard remembers the current page: closing and reopening the GUI brings you back to the same step. Once you reach the final "Done" page, the "Home" tab is hidden on subsequent launches (Status becomes the default tab) and the wizard stops polling the backend for onboarding progress. To go through the wizard again, delete the `wizard-progress` and `wizard-finished` files under `state/gui/`.
 
 ### Headless Mode (`--no-gui`)
 
