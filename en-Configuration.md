@@ -319,7 +319,27 @@ schedule.fetch-delay-ms: 1000
 ```
 Politeness delay (ms) between fetching adjacent artworks in a scheduled task, to avoid Pixiv rate limiting. Default 1000; set `0` to disable. **Hot-reload supported**.
 
-> For how to use scheduled tasks (creation, source types, cookie authorization, etc.), see the [Usage Guide](en-Usage-Guide#-scheduled-tasks-admin-only).
+```yaml
+schedule.inbox-check-every: 500
+```
+A cookie-bound task reads the Pixiv message inbox once per this many successfully downloaded works to detect "overuse" warnings (skipped / filtered works are not counted). Default 500. **Hot-reload supported**.
+
+```yaml
+schedule.auth-failure-circuit-breaker: 5
+```
+When per-work fetch failures reach this count consecutively within a single run, the login session is treated as expired and the task is suspended for re-authorization. Default 5. **Hot-reload supported**.
+
+```yaml
+schedule.pending-max-attempts: 5
+```
+Maximum number of automatic retries for an isolated failed work; once reached the work is marked as needing manual action and auto-retry stops. Default 5. **Hot-reload supported**.
+
+```yaml
+schedule.overuse-defer-default-minutes: 60
+```
+Default minutes to defer when resuming an account paused for overuse via "continue later". Minimum 60. Default 60. **Hot-reload supported**.
+
+> For how to use scheduled tasks (creation, source types, cookie authorization, overuse pause and resume, etc.), see the [Usage Guide](en-Usage-Guide#-scheduled-tasks-admin-only).
 
 ### Mail / SMTP
 
@@ -403,6 +423,10 @@ The following settings can be changed via GUI and take effect **without restart*
 | `schedule.enabled` | ✅ |
 | `schedule.max-tasks` | ✅ |
 | `schedule.fetch-delay-ms` | ✅ |
+| `schedule.inbox-check-every` | ✅ |
+| `schedule.auth-failure-circuit-breaker` | ✅ |
+| `schedule.pending-max-attempts` | ✅ |
+| `schedule.overuse-defer-default-minutes` | ✅ |
 | `schedule.tick-interval-ms` | ❌ Requires restart |
 | `mail.*` | ✅ |
 | `server.port` | ❌ Requires restart |
@@ -498,6 +522,10 @@ schedule.enabled: true
 schedule.tick-interval-ms: 60000
 schedule.max-tasks: 100
 schedule.fetch-delay-ms: 1000
+schedule.inbox-check-every: 500
+schedule.auth-failure-circuit-breaker: 5
+schedule.pending-max-attempts: 5
+schedule.overuse-defer-default-minutes: 60
 
 # --- Mail / SMTP (scheduled task notifications) ---
 mail.enabled: false

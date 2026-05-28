@@ -319,7 +319,27 @@ schedule.fetch-delay-ms: 1000
 ```
 计划任务抓取相邻作品之间的礼貌延迟（毫秒），避免被 Pixiv 限流。默认 1000，设为 `0` 则不延迟。**支持热重载**。
 
-> 计划任务的使用说明（创建、来源类型、Cookie 授权等）见[使用指南](zh-Usage-Guide#-计划任务仅管理员)。
+```yaml
+schedule.inbox-check-every: 500
+```
+绑定 Cookie 的计划任务每成功下载这么多个作品就读一次 Pixiv 站内信，检测「过度访问」警告（跳过 / 过滤的作品不计）。默认 500。**支持热重载**。
+
+```yaml
+schedule.auth-failure-circuit-breaker: 5
+```
+同一轮内单个作品连续抓取失败达到此次数即判定登录态失效、熔断挂起该任务等待重新授权。默认 5。**支持热重载**。
+
+```yaml
+schedule.pending-max-attempts: 5
+```
+被隔离的失败作品自动重试的最大次数，到上限即标记为「需人工」、停止自动重试。默认 5。**支持热重载**。
+
+```yaml
+schedule.overuse-defer-default-minutes: 60
+```
+账号因过度访问被暂停后，「稍后继续」默认延迟的分钟数（最低 60）。默认 60。**支持热重载**。
+
+> 计划任务的使用说明（创建、来源类型、Cookie 授权、过度访问暂停与恢复等）见[使用指南](zh-Usage-Guide#-计划任务仅管理员)。
 
 ### 邮件 / SMTP
 
@@ -403,6 +423,10 @@ mail.subject-prefix: "[PixivDownloader]"
 | `schedule.enabled` | ✅ |
 | `schedule.max-tasks` | ✅ |
 | `schedule.fetch-delay-ms` | ✅ |
+| `schedule.inbox-check-every` | ✅ |
+| `schedule.auth-failure-circuit-breaker` | ✅ |
+| `schedule.pending-max-attempts` | ✅ |
+| `schedule.overuse-defer-default-minutes` | ✅ |
 | `schedule.tick-interval-ms` | ❌ 需重启 |
 | `mail.*` | ✅ |
 | `server.port` | ❌ 需重启 |
@@ -498,6 +522,10 @@ schedule.enabled: true
 schedule.tick-interval-ms: 60000
 schedule.max-tasks: 100
 schedule.fetch-delay-ms: 1000
+schedule.inbox-check-every: 500
+schedule.auth-failure-circuit-breaker: 5
+schedule.pending-max-attempts: 5
+schedule.overuse-defer-default-minutes: 60
 
 # 邮件 / SMTP（计划任务通知）
 mail.enabled: false
