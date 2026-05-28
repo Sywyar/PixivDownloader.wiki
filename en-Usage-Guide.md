@@ -175,6 +175,19 @@ If the "Enhancement Toolbox" userscript is installed:
 
 Visit `http://localhost:6999/pixiv-batch.html`.
 
+### ⭐ Quick Fetch
+
+The first tab, shown by default. Using the saved Cookie it auto-detects the current account (via PHPSESSID) and one-clicks your account-related data into the download queue:
+
+- My bookmarks (illust/manga, novel — including private)
+- My own works (illust/manga, novel — including private)
+- My following list (including private), with live filtering by username / user ID
+- My collections (コレクション)
+
+Clicking a followed user or a collection expands a second-level preview **below** the current list: followed users have an illust/novel toggle; a collection shows its illustrations and novels mixed together. Previewed results can be added to the download queue individually, by page, or the whole collection.
+
+> Requires a saved Cookie containing PHPSESSID; the buttons are disabled with a hint until one is saved.
+
 ### 🎨 Batch Import Single Artworks
 
 Paste a list of artworks, one per line, in the form `url | title` or `id | title`:
