@@ -1,6 +1,7 @@
 ﻿# PixivDownloader Wiki
 
-PixivDownloader 是一款**本地 Pixiv 作品批量下载工具**，基于 Spring Boot 3.5.7 / Java 17 构建，支持桌面 GUI（Swing + FlatLaf）、Web 界面和 Tampermonkey 油猴脚本三种交互方式。
+PixivDownloader 是一款**本地 Pixiv 作品批量下载工具**，基于 Spring Boot 3.5.7 / Java 17 构建，支持桌面 GUI（Swing +
+FlatLaf）、Web 界面和 Tampermonkey 油猴脚本三种交互方式。
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://github.com/Sywyar/PixivDownloader/blob/master/LICENSE)
 
@@ -11,22 +12,22 @@ PixivDownloader 是一款**本地 Pixiv 作品批量下载工具**，基于 Spri
 
 ## 核心功能
 
-| 功能 | 说明 |
-|------|------|
-| 🎨 **批量导入单作品** | 粘贴作品 URL 列表批量下载，兼容 OneTab/N-Tab 导出格式 |
-| 👤 **User 模式** | 输入 Pixiv 用户 ID 批量下载该用户全部作品 |
-| 🔍 **Search 模式** | 内置搜索代理，关键词搜索并预览缩略图后加入下载队列 |
-| 📚 **系列下载** | 粘贴系列链接或系列中作品链接，批量下载整个漫画/小说系列 |
-| ⏰ **计划任务** | 管理员可设定后台按固定周期或 Cron 自动发现并下载新作品（画师/搜索/系列，插画与小说）；自动检测 Pixiv「过度访问」警告并暂停同账号任务避免删号，登录态失效 / 连续失败时挂起，均发邮件通知 |
-| 📖 **小说下载** | 支持小说 TXT/HTML/EPUB 下载，含系列合订（EPUB 多级目录） |
-| 🎬 **动图转换** | Ugoira 动图自动通过 ffmpeg 转为 WebP |
-| 🖼️ **作品画廊** | 强大的本地画廊，支持搜索、筛选、排序、收藏夹管理 |
-| 🧩 **油猴脚本** | 6 个专用脚本 + All-in-One 整合包，在 Pixiv 网页上直接操作 |
-| 🌐 **多语言/暗色模式** | 中英双语，所有 Web 页面和 GUI 均支持暗色模式 |
-| 👥 **多人模式** | 支持多用户共享服务器，配额与限流控制 |
-| 🔗 **访客邀请** | 邀请码分享画廊，支持分级/标签/作者白名单控制 |
-| 📦 **Windows 安装包** | 提供 EXE 安装器，含维护模式（修复/更改/卸载） |
-| 🔄 **在线更新** | GUI 内检查并下载新版本安装包 |
+| 功能                 | 说明                                             |
+|--------------------|------------------------------------------------|
+| 🎨 **批量导入单作品**     | 粘贴作品 URL 列表批量下载，兼容 OneTab/N-Tab 导出格式           |
+| 👤 **User 模式**     | 输入 Pixiv 用户 ID 批量下载该用户全部作品                     |
+| 🔍 **Search 模式**   | 内置搜索代理，关键词搜索并预览缩略图后加入下载队列                      |
+| 📚 **系列下载**        | 粘贴系列链接或系列中作品链接，批量下载整个漫画/小说系列                   |
+| ⏰ **计划任务**         | 管理员可设定后台按固定周期或 Cron 自动发现并下载新作品（画师/搜索/系列，插画与小说） |
+| 📖 **小说下载**        | 支持小说 TXT/HTML/EPUB 下载，含系列合订（EPUB 多级目录）         |
+| 🎬 **动图转换**        | Ugoira 动图自动通过 ffmpeg 转为 WebP                   |
+| 🖼️ **作品画廊**       | 强大的本地画廊，支持搜索、筛选、排序、收藏夹管理                       |
+| 🧩 **油猴脚本**        | 6 个专用脚本 + All-in-One 整合包，在 Pixiv 网页上直接操作       |
+| 🌐 **多语言/暗色模式**    | 中英双语，所有 Web 页面和 GUI 均支持暗色模式                    |
+| 👥 **多人模式**        | 支持多用户共享服务器，配额与限流控制                             |
+| 🔗 **访客邀请**        | 邀请码分享画廊，支持分级/标签/作者白名单控制                        |
+| 📦 **Windows 安装包** | 提供 EXE 安装器，含维护模式（修复/更改/卸载）                     |
+| 🔄 **在线更新**        | GUI 内检查并下载新版本安装包                               |
 
 ---
 
@@ -36,9 +37,9 @@ PixivDownloader 是一款**本地 Pixiv 作品批量下载工具**，基于 Spri
 
 从 [Releases](https://github.com/Sywyar/PixivDownloader/releases) 下载最新版本：
 
-| 类型 | 说明 |
-|------|------|
-| `PixivDownload-vX.X.X.jar` | 通用 JAR，需 **Java 17+** |
+| 类型                                  | 说明                             |
+|-------------------------------------|--------------------------------|
+| `PixivDownload-vX.X.X.jar`          | 通用 JAR，需 **Java 17+**          |
 | `PixivDownload-*-win-x64-setup.exe` | Windows 安装包，含维护模式和可选 FFmpeg 安装 |
 
 ### 第二步：启动
@@ -57,7 +58,8 @@ PixivDownload.exe
 ```
 
 > [!NOTE]
-> 自 v1.10.0 起启动参数会做严格校验：拼写错误或未知 flag 会被拒绝并打印帮助表后退出，不会进入正常启动。`--key=value` 形式参数仍作为 Spring 属性覆盖透传。
+> 自 v1.10.0 起启动参数会做严格校验：拼写错误或未知 flag 会被拒绝并打印帮助表后退出，不会进入正常启动。`--key=value`
+> 形式参数仍作为 Spring 属性覆盖透传。
 
 ### 第三步：首次配置
 
@@ -65,20 +67,22 @@ PixivDownload.exe
 
 - **桌面 GUI 模式**：在 GUI「首页」引导内直接填写管理员账号与使用模式。
 - **桌面但用 `--no-gui` 启动**：浏览器会自动打开 `setup.html` 完成初始化（仅限本机访问）。
-- **无头服务器 / Docker**：用 [CLI 命令](zh-Usage-Guide#cli-管理命令-v1100) `--setup` 在终端中完成初始化；未完成时 `--no-gui` 启动会被拒绝。
+- **无头服务器 / Docker**：用 [CLI 命令](zh-Usage-Guide#cli-管理命令-v1100) `--setup` 在终端中完成初始化；未完成时
+  `--no-gui` 启动会被拒绝。
 
 ```bash
 # 服务器/Docker 场景：交互式首次初始化
 java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
 ```
 
-三种方式都会在填写账号与模式后引导配置 HTTP 代理（是否启用、主机、端口）——代理用于后端的全部对外访问（Pixiv、在线更新、下载 FFmpeg、在线 TTS）。
+三种方式都会在填写账号与模式后引导配置 HTTP 代理（是否启用、主机、端口）——代理用于后端的全部对外访问（Pixiv、在线更新、下载
+FFmpeg、在线 TTS）。
 
 无论哪种方式都要填写管理员账号并选择使用模式：
 
-| 模式 | 适用场景 |
-|------|----------|
-| **自用模式** (Solo) | 个人使用，多设备共享状态，需登录 |
+| 模式               | 适用场景                   |
+|------------------|------------------------|
+| **自用模式** (Solo)  | 个人使用，多设备共享状态，需登录       |
 | **多人模式** (Multi) | 多人共享服务器，访客无需登录，配额与限流管理 |
 
 ### 第四步：开始下载
@@ -99,16 +103,16 @@ java -Dfile.encoding=UTF-8 -jar PixivDownload-vX.X.X.jar --setup
 
 ## 项目信息
 
-| 项目 | 详情 |
-|------|------|
-| **作者** | [Sywyar](https://github.com/Sywyar) |
-| **许可证** | [GNU AGPL v3](https://github.com/Sywyar/PixivDownloader/blob/master/LICENSE) |
-| **语言** | 中文 / English |
-| **Java 版本** | 17 |
-| **框架** | Spring Boot 3.5.7 |
-| **数据库** | SQLite (WAL 模式) |
-| **默认端口** | 6999 |
-| **最新版本** | v1.9.0 |
+| 项目          | 详情                                                                           |
+|-------------|------------------------------------------------------------------------------|
+| **作者**      | [Sywyar](https://github.com/Sywyar)                                          |
+| **许可证**     | [GNU AGPL v3](https://github.com/Sywyar/PixivDownloader/blob/master/LICENSE) |
+| **语言**      | 中文 / English                                                                 |
+| **Java 版本** | 17                                                                           |
+| **框架**      | Spring Boot 3.5.7                                                            |
+| **数据库**     | SQLite (WAL 模式)                                                              |
+| **默认端口**    | 6999                                                                         |
+| **最新版本**    | v1.9.0                                                                       |
 
 ## 免责声明
 
