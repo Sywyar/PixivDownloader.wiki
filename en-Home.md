@@ -14,8 +14,8 @@ FlatLaf), web interface, and Tampermonkey userscripts.
 
 | Feature                               | Description                                                                                          |
 |---------------------------------------|------------------------------------------------------------------------------------------------------|
-| 🎨 **Batch Import Single Artworks**   | Paste artwork URL lists for batch download, compatible with OneTab/N-Tab export formats              |
-| 👤 **User Mode**                      | Download all artwork from a Pixiv user by entering their user ID                                     |
+| 🎨 **Batch Import Single Artworks**   | Paste a list of artwork URLs or bare numeric IDs for batch download, with `artwork:` / `novel:` section headers to switch the parsed kind; compatible with OneTab/N-Tab export formats |
+| 👤 **User Mode**                      | Download all artwork from a Pixiv user by entering their user ID or pasting an artist profile URL    |
 | 🔍 **Search Mode**                    | Built-in search proxy with keyword search and thumbnail preview before adding to queue               |
 | 📚 **Series Download**                | Paste series links or links from within a series to batch download entire manga/novel series         |
 | ⏰ **Scheduled Tasks**                | Admins can have the backend auto-discover and download new works on a fixed interval or cron schedule (artist/search/series, illustrations & novels) |

@@ -172,22 +172,31 @@ Search 模式、R-18/R-18G 作品下载、自动收藏需要 Pixiv Cookie。
 
 ### 🎨 批量导入单作品
 
-粘贴作品链接，每行一条，格式为 `url | title`：
+粘贴作品列表，每行一条，支持 `url | title` 或 `id | title`：
 
 ```
 https://www.pixiv.net/artworks/12345678 | 示例标题
 https://www.pixiv.net/novel/show.php?id=12345679 | 小说标题
 https://www.pixiv.net/artworks/87654321
+12345678 | 仅 ID 也可以，默认按插画解析
+novel:
+22222
+33333 | 在 novel: 区段头之下的「仅 ID / id | title」按小说解析
+artwork:
+44444
 ```
 
 - `title` 可留空，下载前自动获取真实标题
-- 支持 `artworks/<id>` 和 `novel/show.php?id=<id>`
+- 支持 `artworks/<id>` 和 `novel/show.php?id=<id>` 完整链接
+- 仅写数字 ID（可选 `id | title`）：**默认按插画解析**（等同于 `https://www.pixiv.net/artworks/{id}`）
+- 区段头 `artwork:` / `novel:` 单独成行（大小写不敏感，全/半角冒号均可）：其下方所有「仅 ID / id | title」按该类型解析，直到遇到下一个区段头或文本结束
+- 完整链接始终按链接自身类型解析，与所在区段无关
 - 兼容 OneTab、N-Tab 等标签管理插件的导出格式
 - 小说可选择格式：TXT / HTML / EPUB
 
 ### 👤 User 模式
 
-输入 Pixiv 用户 ID，批量下载该用户所有作品。
+输入 Pixiv 用户 ID 或画师主页链接（例如 `https://www.pixiv.net/users/123456`，支持 `/artworks`、`/illustrations`、`/novels` 后缀与带语言前缀的变体），批量下载该用户所有作品。粘贴链接后会自动提取数字 ID 用于解析预览与「存为计划任务」。
 
 支持切换下载范围：
 - 插画 + 漫画 + 动图

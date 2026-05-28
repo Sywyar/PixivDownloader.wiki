@@ -172,22 +172,31 @@ Visit `http://localhost:6999/pixiv-batch.html`.
 
 ### 🎨 Batch Import Single Artworks
 
-Paste artwork links, one per line, format: `url | title`:
+Paste a list of artworks, one per line, in the form `url | title` or `id | title`:
 
 ```
 https://www.pixiv.net/artworks/12345678 | Example Title
 https://www.pixiv.net/novel/show.php?id=12345679 | Novel Title
 https://www.pixiv.net/artworks/87654321
+12345678 | A bare numeric ID also works; defaults to illustration
+novel:
+22222
+33333 | Under a "novel:" section header, bare IDs / "id | title" are parsed as novels
+artwork:
+44444
 ```
 
 - `title` can be left blank; real title fetched before download
-- Supports `artworks/<id>` and `novel/show.php?id=<id>`
+- Supports full `artworks/<id>` and `novel/show.php?id=<id>` URLs
+- A bare numeric ID (optionally `id | title`) is **parsed as an illustration by default** (equivalent to `https://www.pixiv.net/artworks/{id}`)
+- A section header `artwork:` / `novel:` stands on its own line (case-insensitive, half- or full-width colon accepted): every following "bare ID / id | title" line is parsed as that kind until the next section header or end of input
+- Full URLs are always parsed by their own kind regardless of which section they fall under
 - Compatible with OneTab, N-Tab, and similar tab manager exports
 - Novels support format selection: TXT / HTML / EPUB
 
 ### 👤 User Mode
 
-Enter a Pixiv user ID to batch download all their artwork.
+Enter a Pixiv user ID, or paste an artist profile URL (e.g. `https://www.pixiv.net/users/123456`, including variants with `/artworks`, `/illustrations`, `/novels` suffixes and locale prefixes), to batch download all their artwork. When a URL is pasted, the numeric ID is extracted automatically and used by the preview and the "Save as scheduled task" flow.
 
 Switch download scope:
 - Illustrations + Manga + Ugoira
