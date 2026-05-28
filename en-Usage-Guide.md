@@ -226,7 +226,7 @@ Once logged in as admin, an "⏰ Scheduled" tab appears on the batch page. The b
 
 A scheduled task is **not created from a separate form** — it snapshots your current download configuration:
 
-1. Switch to **User / Search / Series** mode and configure the source (artist ID / keyword / series link) and download settings (filename template, bookmark-after-download, collection, novel format & compilation, etc.) just like a normal download.
+1. Switch to **User / Search / Series** mode and configure the source (artist ID / keyword / series link) and download settings (filename template, bookmark-after-download, collection, **max concurrent**, **artwork interval**, **image interval**, **verify actual folder**, novel format & compilation, etc.) just like a normal download. The background runner borrows the download thread pool to download multiple works concurrently per "max concurrent" (shared with manual downloads), paces fetches via "artwork interval / image interval" (stored as integer milliseconds), and uses "verify actual folder" to decide whether dedup also checks that the files exist on disk (illustrations only; missing files trigger a re-download).
 2. Configure the "**extra filters**" (content rating, AI works, exact/fuzzy tags, bookmark count, page/word count, work type — see "Extra Filters" above). When an admin saves a scheduled task, this filter set is snapshotted and applied per-work in the background.
 3. In the "**⏰ Save as scheduled task**" card at the bottom of the page, enter a task name, pick a trigger (fixed interval minutes / cron expression), and click "Create task".
 4. What gets saved is exactly the settings a manual download would use — what you see is what runs; the background run applies the filters above per-work.

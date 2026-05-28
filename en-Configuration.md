@@ -315,11 +315,6 @@ schedule.max-tasks: 100
 Maximum number of scheduled tasks per database, to prevent abuse. Default 100. **Hot-reload supported**.
 
 ```yaml
-schedule.fetch-delay-ms: 1000
-```
-Politeness delay (ms) between fetching adjacent artworks in a scheduled task, to avoid Pixiv rate limiting. Default 1000; set `0` to disable. **Hot-reload supported**.
-
-```yaml
 schedule.inbox-check-every: 500
 ```
 A cookie-bound task reads the Pixiv message inbox once per this many successfully downloaded works to detect "overuse" warnings (skipped / filtered works are not counted). Default 500. **Hot-reload supported**.
@@ -422,7 +417,6 @@ The following settings can be changed via GUI and take effect **without restart*
 | `update.*` | ✅ |
 | `schedule.enabled` | ✅ |
 | `schedule.max-tasks` | ✅ |
-| `schedule.fetch-delay-ms` | ✅ |
 | `schedule.inbox-check-every` | ✅ |
 | `schedule.auth-failure-circuit-breaker` | ✅ |
 | `schedule.pending-max-attempts` | ✅ |
@@ -521,7 +515,6 @@ update.check-nightly: false
 schedule.enabled: true
 schedule.tick-interval-ms: 60000
 schedule.max-tasks: 100
-schedule.fetch-delay-ms: 1000
 schedule.inbox-check-every: 500
 schedule.auth-failure-circuit-breaker: 5
 schedule.pending-max-attempts: 5

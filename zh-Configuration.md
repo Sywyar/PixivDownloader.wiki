@@ -315,11 +315,6 @@ schedule.max-tasks: 100
 单库最多可创建的计划任务数，防滥用。默认 100。**支持热重载**。
 
 ```yaml
-schedule.fetch-delay-ms: 1000
-```
-计划任务抓取相邻作品之间的礼貌延迟（毫秒），避免被 Pixiv 限流。默认 1000，设为 `0` 则不延迟。**支持热重载**。
-
-```yaml
 schedule.inbox-check-every: 500
 ```
 绑定 Cookie 的计划任务每成功下载这么多个作品就读一次 Pixiv 站内信，检测「过度访问」警告（跳过 / 过滤的作品不计）。默认 500。**支持热重载**。
@@ -422,7 +417,6 @@ mail.subject-prefix: "[PixivDownloader]"
 | `update.*` | ✅ |
 | `schedule.enabled` | ✅ |
 | `schedule.max-tasks` | ✅ |
-| `schedule.fetch-delay-ms` | ✅ |
 | `schedule.inbox-check-every` | ✅ |
 | `schedule.auth-failure-circuit-breaker` | ✅ |
 | `schedule.pending-max-attempts` | ✅ |
@@ -521,7 +515,6 @@ update.check-nightly: false
 schedule.enabled: true
 schedule.tick-interval-ms: 60000
 schedule.max-tasks: 100
-schedule.fetch-delay-ms: 1000
 schedule.inbox-check-every: 500
 schedule.auth-failure-circuit-breaker: 5
 schedule.pending-max-attempts: 5
