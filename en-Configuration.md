@@ -343,7 +343,7 @@ Default minutes to defer when resuming an account paused for overuse via "contin
 
 ### Mail / SMTP
 
-> Configure an SMTP mailbox so PixivDownloader can deliver operational notifications (e.g. when scheduled tasks hit a Pixiv overuse warning or the login cookie expires). All fields can be edited directly in the **GUI Settings page → Mail / SMTP**; after configuring you can click "Send test email" to receive a "Mail configuration successful" message and verify the setup. **Passwords / authorization codes never appear in logs or email bodies.** All `mail.*` keys are **hot-reloadable**.
+> Configure an SMTP mailbox so PixivDownloader can deliver operational notifications (e.g. when scheduled tasks hit a Pixiv overuse warning or the login cookie expires). All fields can be edited directly in the **GUI Settings page → Mail / SMTP**; after configuring you can click "Send test email" to receive a "Mail configuration successful" message and verify the setup. The same panel also exposes a "Send all email templates" button that uses sample data to deliver all four notification templates (configuration success / overuse-paused / auth-expired / circuit-breaker) in sequence, so you can preview every email style at once. **Passwords / authorization codes never appear in logs or email bodies.** All `mail.*` keys are **hot-reloadable**.
 
 ```yaml
 mail.enabled: false
