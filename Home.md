@@ -1,16 +1,11 @@
-﻿# PixivDownloader Wiki
+# 📦 PixivDownloader Wiki 已迁移 / has moved
 
-PixivDownloader is a **local batch download tool for Pixiv artwork**, built on Spring Boot 3.5.7 / Java 17.
+文档已迁移到全新的在线文档站点 / The documentation has moved to a new site:
 
-PixivDownloader 是一款**本地 Pixiv 作品批量下载工具**，基于 Spring Boot 3.5.7 / Java 17 构建。
+## ➡️ https://sywyar.github.io/PixivDownloader/
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://github.com/Sywyar/PixivDownloader/blob/master/LICENSE)
+- 🇨🇳 [中文文档](https://sywyar.github.io/PixivDownloader/#/zh-cn/)
+- 🇺🇸 [English Documentation](https://sywyar.github.io/PixivDownloader/#/en/)
 
----
-
-## Choose your language / 选择语言
-
-- [🌐 **English Documentation**](en-Home)
-- [🌐 **中文文档**](zh-Home)
-
----
+本 GitHub Wiki 不再维护，所有页面仅保留跳转占位，请更新书签。
+This GitHub Wiki is no longer maintained; every page is now just a redirect stub. Please update your bookmarks.
